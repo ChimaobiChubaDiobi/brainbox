@@ -1,0 +1,98 @@
+{% load humanize %}
+
+{% if items %}
+<!-- Populated Cart State -->
+<div class="flex-1 flex flex-col h-full bg-brand-card">
+    
+    <!-- Free Shipping Progress -->
+    <div class="px-6 py-4 border-b border-white/10 bg-neutral-900/50">
+        {% if amount_away > 0 %}
+            <p class="text-xs text-gray-300 mb-2 font-medium">Buy <span class="text-brand-gold font-bold">₦{{ amount_away|floatformat:2|intcomma }}</span> more to get Free Shipping</p>
+        {% else %}
+            <p class="text-xs text-green-400 mb-2 font-bold"><i class="fa-solid fa-check-circle mr-1"></i> You've earned Free Shipping!</p>
+        {% endif %}
+        <div class="h-2 w-full bg-neutral-800 rounded-full overflow-hidden">
+            <div class="h-full bg-brand-gold rounded-full transition-all duration-500 ease-out" style="width: {{ progress_percentage }}%"></div>
+        </div>
+    </div>
+
+    <!-- Items List -->
+    <div class="flex-1 overflow-y-auto px-6 py-4 space-y-6">
+        {% for item in items %}
+            <div class="flex gap-4">
+                <a href="{% url 'store:product_detail' item.variant.product.slug %}" class="w-20 h-20 bg-neutral-950 border border-neutral-900 rounded-lg flex-shrink-0 flex items-center justify-center p-2">
+                    {% if item.variant.product.images.first %}
+                        <img src="{{ item.variant.product.images.first.image.url }}" alt="{{ item.variant.product.title }}" class="max-w-full max-h-full object-contain">
+                    {% endif %}
+                </a>
+                <div class="flex-1 flex flex-col justify-between">
+                    <div class="flex justify-between items-start gap-2">
+                        <div>
+                            <a href="{% url 'store:product_detail' item.variant.product.slug %}" class="text-sm font-semibold text-white hover:text-brand-gold transition-colors line-clamp-2">{{ item.variant.product.title }}</a>
+                            {% if item.variant.attributes %}
+                            <p class="text-[11px] text-gray-500 mt-1">
+                                {% for key, value in item.variant.attributes.items %}
+                                    {{ value }}{% if not forloop.last %} | {% endif %}
+                                {% endfor %}
+                            </p>
+                            {% endif %}
+                        </div>
+                        <button hx-post="{% url 'orders:cart_remove' item.id %}?source=drawer"
+                                hx-target="#cart-drawer-content"
+                                class="text-gray-500 hover:text-red-500 transition-colors p-1"
+                                title="Remove item">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between mt-2">
+                        <div class="text-brand-gold font-bold text-sm">₦{{ item.variant.total_price|floatformat:2|intcomma }}</div>
+                        <div class="text-xs text-gray-400">Qty: {{ item.quantity }}</div>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Footer Actions -->
+    <div class="p-6 border-t border-white/10 bg-neutral-900/30 space-y-4">
+        <div class="flex justify-between items-center text-lg font-bold">
+            <span class="text-white">SUBTOTAL:</span>
+            <span class="text-brand-gold">₦{{ subtotal|floatformat:2|intcomma }}</span>
+        </div>
+        <p class="text-[10px] text-gray-500 text-center">Taxes, shipping and discount codes calculated at checkout.</p>
+        <div class="grid grid-cols-2 gap-3">
+            <a href="{% url 'orders:cart_detail' %}" @click="cartDrawerOpen = false" class="block w-full text-center py-3.5 bg-transparent border border-white/20 hover:border-brand-gold text-white hover:text-brand-gold font-bold rounded-xl transition-all text-xs tracking-wider uppercase">
+                VIEW CART
+            </a>
+            <a href="{% url 'orders:checkout' %}" @click="cartDrawerOpen = false" class="block w-full text-center py-3.5 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-bold rounded-xl transition-all text-xs tracking-wider uppercase">
+                CHECKOUT
+            </a>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<!-- Empty Cart State -->
+<div class="h-full flex flex-col items-center justify-center p-8 text-center bg-brand-card">
+    <div class="w-24 h-24 bg-neutral-900 rounded-full flex items-center justify-center mb-6 border border-white/5">
+        <i class="fa-solid fa-bag-shopping text-4xl text-neutral-600"></i>
+    </div>
+    <h3 class="text-xl font-display font-bold text-white mb-2">No products in the cart.</h3>
+    <p class="text-sm text-gray-500 mb-8">Your cart is currently empty. Let us help you find the perfect item!</p>
+    <a href="/shop/" @click="cartDrawerOpen = false" class="px-8 py-3.5 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-bold rounded-xl transition-all text-xs tracking-wider uppercase">
+        CONTINUE SHOPPING
+    </a>
+</div>
+{% endif %}
+
+<!-- Auto-update header badges when drawer loads via HTMX -->
+<div id="cart-badge-desktop" hx-swap-oob="true">
+    {% if items %}
+    <span class="absolute -top-2 -right-2 bg-brand-gold text-brand-dark text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ cart.total_items }}</span>
+    {% endif %}
+</div>
+<div id="cart-badge-mobile" hx-swap-oob="true">
+    {% if items %}
+    <span class="absolute -top-2 -right-2 bg-brand-gold text-brand-dark text-[10px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center">{{ cart.total_items }}</span>
+    {% endif %}
+</div>

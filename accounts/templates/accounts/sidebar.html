@@ -1,0 +1,113 @@
+<aside id="account-sidebar" class="w-full">
+    <!-- Header/User Info Card -->
+    <div class="bg-brand-card rounded-3xl shadow-elegant border border-white/10 overflow-hidden mb-6">
+        <div class="p-8 bg-neutral-900 border-b border-white/10 flex flex-col items-center text-center gap-4 relative">
+            <button class="lg:hidden absolute top-4 right-4 text-gray-400 hover:text-white transition-colors" onclick="toggleAccountSidebar()">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="w-20 h-20 rounded-full bg-brand-gold shadow-lg shadow-brand-gold/20 flex items-center justify-center text-brand-dark font-bold text-3xl font-display border-4 border-brand-card ring-2 ring-brand-gold/30 overflow-hidden relative">
+                {% if request.user.profile_picture %}
+                    <img src="{{ request.user.profile_picture.url }}" alt="Profile Picture" class="w-full h-full object-cover absolute inset-0">
+                {% else %}
+                    {% if request.user.first_name or request.user.last_name %}
+                        {{ request.user.first_name|first|upper }}{{ request.user.last_name|first|upper }}
+                    {% else %}
+                        {{ request.user.username|first|upper }}
+                    {% endif %}
+                {% endif %}
+            </div>
+            <div class="min-w-0 w-full">
+                <h3 class="font-bold text-lg text-white truncate mb-1">{{ request.user.get_full_name|default:request.user.username }}</h3>
+                <p class="text-sm text-gray-400 truncate">{{ request.user.email }}</p>
+            </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="p-4">
+            <ul class="space-y-1">
+                <li>
+                    <a href="{% url 'accounts:overview' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'overview' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-table-cells-large  "></i>
+                        <span>Account Overview</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'orders:orders' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'orders' or request.resolver_match.url_name == 'order_detail' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-box  "></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'accounts:inbox' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'inbox' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-regular fa-envelope  "></i>
+                        <span>Inbox</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'accounts:reviews' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'reviews' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-star  "></i>
+                        <span>Pending Reviews</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'store:wishlist' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'wishlist' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-regular fa-heart  "></i>
+                        <span>Wishlist</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'accounts:followed_sellers' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'followed_sellers' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-store  "></i>
+                        <span>Followed Sellers</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'accounts:recently_viewed' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'recently_viewed' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-clock-rotate-left  "></i>
+                        <span>Recently Viewed</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="my-4 border-t border-white/10"></div>
+
+            <ul class="space-y-1">
+                <li>
+                    <a href="{% url 'accounts:settings' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'settings' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-user-gear  "></i>
+                        <span>Account Management</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'accounts:address_book' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'address_book' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-location-dot  "></i>
+                        <span>Address Book</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'accounts:newsletter' %}" 
+                       class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium text-sm {% if request.resolver_match.url_name == 'newsletter' %}bg-brand-gold text-white shadow-lg shadow-brand-gold/20{% else %}text-gray-400 hover:bg-brand-gold/10 hover:text-brand-gold{% endif %}">
+                        <i class="fa-solid fa-bell  "></i>
+                        <span>Newsletter</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="mt-8">
+                <a href="{% url 'account_logout' %}" class="flex items-center gap-3 px-4 py-3 rounded-xl text-red-500 hover:bg-red-500/10 transition-all font-medium text-sm group">
+                    <i class="fa-solid fa-arrow-right-from-bracket   transition-transform group-hover:-translate-x-1"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </nav>
+    </div>
+</aside>

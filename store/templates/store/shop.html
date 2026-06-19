@@ -1,0 +1,3809 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block extra_head %}
+<link href="https://gmpg.org/xfn/11" rel="profile"/>
+<link href="#" rel="alternate" title="Ecommax &raquo; Feed" type="application/rss+xml"/>
+<link href="#" rel="alternate" title="Ecommax &raquo; Comments Feed" type="application/rss+xml"/>
+<link href="#" rel="alternate" title="Ecommax &raquo; Products Feed" type="application/rss+xml"/>
+<style id="wp-img-auto-sizes-contain-inline-css">
+ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+ /*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+<style id="global-styles-inline-css">
+ :root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}:where(body) { margin: 0; }:where(.is-layout-flex){gap: 0.5em;}:where(.is-layout-grid){gap: 0.5em;}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:where(.wp-block-post-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-post-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-term-template.is-layout-flex){gap: 1.25em;}:where(.wp-block-term-template.is-layout-grid){gap: 1.25em;}
+:where(.wp-block-columns.is-layout-flex){gap: 2em;}:where(.wp-block-columns.is-layout-grid){gap: 2em;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link href="{% static 'images/shop/styles.css' %}" id="contact-form-7-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/rbb-icons.css' %}" id="rbb-icons-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/pace-theme-minimal.css' %}" id="rbb-pace-style-css" media="all" rel="stylesheet"/>
+<style id="woocommerce-inline-inline-css">
+ .woocommerce form .form-row .required { visibility: visible; }
+/*# sourceURL=woocommerce-inline-inline-css */
+</style>
+<link href="{% static 'images/shop/hint.min.css' %}" id="hint-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/icons.css' %}" id="woosc-icons-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/frontend.css' %}" id="woosc-frontend-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/perfect-scrollbar.min.css' %}" id="perfect-scrollbar-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/custom-theme.css' %}" id="perfect-scrollbar-wpc-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/notiny.css' %}" id="notiny-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/icons(1).css' %}" id="woosw-icons-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/frontend(1).css' %}" id="woosw-frontend-css" media="all" rel="stylesheet"/>
+<style id="woosw-frontend-inline-css">
+ .woosw-popup .woosw-popup-inner .woosw-popup-content .woosw-popup-content-bot .woosw-notice { background-color: #6ec000; } .woosw-popup .woosw-popup-inner .woosw-popup-content .woosw-popup-content-bot .woosw-popup-content-bot-inner a:hover { color: #6ec000; border-color: #6ec000; } 
+/*# sourceURL=woosw-frontend-inline-css */
+</style>
+<link href="{% static 'images/shop/style.css' %}" id="rising-bamboo-style-css" media="all" rel="stylesheet"/>
+<style id="rising-bamboo-style-inline-css">
+ :root {
+            
+		/*================ Font Family ================*/
+           	/*================ Font Body ================*/
+            	--typography-body: 'Bai Jamjuree';
+            	--typography-body-font-size: 14px;
+            	--typography-body-variant: regular;
+            	--typography-body-line-height: 1.5rem;
+				--typography-body-letter-spacing: 0em;
+			/*================ Font Heading ================*/
+            	--typography-heading: 'Bai Jamjuree';
+            	--typography-heading-variant: 700;
+            	--typography-heading-line-height: 1.5rem;
+            	--typography-heading-letter-spacing: 0em;
+            /*================ Font Button ================*/
+            	--typography-button: Bai Jamjuree;
+            	--typography-button: 'Bai Jamjuree';
+            	--typography-button-variant: 600;
+            	--typography-button-text-transform: uppercase;
+            	--typography-button-letter-spacing: 0em;
+            /*================ Font Form ================*/
+            	--typography-form: Bai Jamjuree;
+            	--typography-form: 'Bai Jamjuree';
+            	--typography-form-variant: regular;
+            	--typography-form-letter-spacing: 0em;
+            /*================ General Color Variables ================*/
+                --rbb-general-body-background-color: #000000;
+                --rbb-general-body-text-color: #9ca3af;
+                --rbb-general-heading-color: #ffffff;
+					 --rbb-general-heading-color-rgb: 24, 24, 24;
+                --rbb-general-primary-color: #cf9e46;
+					 --rbb-general-primary-color-rgb: 19, 149, 232;
+                --rbb-general-secondary-color: #cf9e46;
+					 --rbb-general-secondary-color-rgb: 0, 132, 255;
+                --rbb-general-link-color: #ffffff;
+                --rbb-general-link-hover-color: #cf9e46;
+                --rbb-general-button-color: #cf9e46;
+                --rbb-general-button-hover-color: #000000;
+                --rbb-general-button-bg-color: #111111;
+                --rbb-general-button-bg-hover-color: #e9b64c;
+            /*================ Page Title & Breadcrumb Variables ================*/
+                --rbb-title-color: #ffffff;
+                --rbb-breadcrumb-color: #ffffff;
+                --rbb-breadcrumb-background-color: #111111;
+                --rbb-breadcrumb-background-image: url('#');
+            /*================ HEADER - NAVIGATION ================*/
+                --rbb-header-background-color: #000000;
+            /*================ MOBILE - NAVIGATION ================*/
+                --rbb-mobile-navigation-bg-color: #000000;
+                --rbb-mobile-navigation-text-color: #cf9e46;
+            /*================ Menu Variables ================*/
+                --rbb-menu-link-color: #ffffff;
+                --rbb-menu-link-hover-color: #cf9e46;
+                --rbb-menu-background-color: #111111;
+                --rbb-menu-sticky-background-color: #111111;
+            /*================ Logo Variables ================*/
+                --rbb-logo-max-width: 175px;
+                --rbb-logo-padding: 0px 0px 0px 0px;
+                --rbb-logo-sticky-max-width: 120px;
+                --rbb-logo-sticky-padding: 0px 0px 0px 0px;
+            /*================ Mini Card Variables ================*/
+                --rbb-mini-cart-icon-size: 16px;
+                --rbb-mini-cart-icon-color: #ffffff;
+                --rbb-mini-cart-icon-border: 0px;
+                --rbb-mini-cart-icon-border-radius: 100%;
+                --rbb-mini-cart-icon-border-color: #333333;
+                --rbb-mini-cart-count-color: #ffffff;
+                --rbb-mini-cart-count-background-color: #cf9e46;
+                --rbb-mini-cart-count-position-top: -16px;
+                --rbb-mini-cart-count-position-bottom: auto;
+                --rbb-mini-cart-count-position-left: auto;
+                --rbb-mini-cart-count-position-right: 1px;
+                --rbb-mini-cart-content-background-color: #111111;
+                --rbb-mini-cart-content-border: 0px;
+                --rbb-mini-cart-content-border-color: #cf9e46;
+                --rbb-mini-cart-product-image-size: 100px;
+                --rbb-mini-cart-remove-button-size: 20px;
+                --rbb-mini-cart-remove-button-color: #000000;
+                --rbb-mini-cart-remove-button-background-color: rgb(0,0,0,0);
+                --rbb-mini-cart-remove-button-border: 0px;
+                --rbb-mini-cart-remove-button-border-color: #000000;
+				/*================ Quick View Variables ================*/
+                --rbb-quick-view-icon-size: 20px;
+            /*================ Account Variables ================*/
+                --rbb-account-icon-size: 24px;
+                --rbb-account-icon-color: #ffffff;
+                --rbb-account-icon-border: 0px;
+                --rbb-account-icon-border-color: #333333;
+                --rbb-account-icon-border-radius: 100%;
+                --rbb-account-content-background-color: #111111;
+                --rbb-account-input-border: 0px;
+                --rbb-account-input-border-color: #333333;
+                --rbb-account-input-border-radius: 0;
+                --rbb-account-button-edit-icon-color: #cdcdcd;
+                --rbb-account-button-logout-icon-color: #cdcdcd;
+            /*================ Search Variables ================*/
+                --rbb-search-icon-color: #000000;
+                --rbb-search-icon-size: 18px;
+                --rbb-search-icon-border: 1px;
+                --rbb-search-icon-border-color: rgb(0,0,0,0);
+                --rbb-search-icon-border-radius: 100%;
+                --rbb-search-input-color: #ffffff;
+                --rbb-search-input-border: 0px;
+                --rbb-search-input-border-color: #ffffff;
+                --rbb-search-input-border-radius: 5px;
+            /*================ Rating Variables ================*/
+                --rbb-rating-icon-content: "\ea99";
+                --rbb-rating-icon-size: 0.8rem;
+                --rbb-rating-icon-color: #f7a92f;
+				/*================ Gradient Variables ================*/
+					--rbb-gradient-enable: true;
+					--rbb-gradient-color-1: #cf9e46;
+					--rbb-gradient-color-1: #cf9e46;
+					--rbb-gradient-color-1: #cf9e46;
+					--rbb-gradient-color-1: #cf9e46;
+					--rbb-gradient-time: 15s;
+					--rbb-gradient-deg: 270deg;
+            /*================ Scroll To Top Variables ================*/
+                --rbb-scroll-top-icon-color: #cf9e46;
+                --rbb-scroll-top-icon-size: 20px;
+                --rbb-scroll-top-background-color: #111111;
+            /*================ Modal Variables ================*/
+					 --rbb-modal-backdrop-filter: 1;
+            	 --rbb-modal-backdrop-filter-size: 10px;
+                --rbb-modal-background-color: #000000;
+                --rbb-modal-background-opacity: 10%;
+            /*================ Modal Variables ================*/
+                --rbb-block-loading: url(#);
+                --rbb-button-loading: url(#);
+						--rbb-button-loading-hover: url(#);
+		
+            
+				/*================ Wishlist Variables ================*/
+                --rbb-wishlist-icon-size: 18px;
+                --rbb-wishlist-icon-color: #ffffff;
+                --rbb-wishlist-icon-border: 1px;
+                --rbb-wishlist-icon-border-radius: 100%;
+                --rbb-wishlist-icon-border-color: #333333;
+                --rbb-wishlist-count-color: #ffffff;
+                --rbb-wishlist-count-background-color: #cf9e46;
+                --rbb-wishlist-count-position-top: -5px;
+                --rbb-wishlist-count-position-bottom: auto;
+                --rbb-wishlist-count-position-left: auto;
+                --rbb-wishlist-count-position-right: -4px;
+                --rbb-wishlist-general-icon: "\ea22";
+			
+            
+			/*================ Compare Variables ================*/
+                --rbb-compare-general-icon: "\eb53";
+                --rbb-compare-icon-size: 16px;
+			
+            }
+        
+/*# sourceURL=rising-bamboo-style-inline-css */
+</style>
+<link href="{% static 'images/shop/slick.css' %}" id="slick-style-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/slick-theme.css' %}" id="slick-theme-style-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/photoswipe.css' %}" id="rising-bamboo-photoswipe-lightbox-css" media="all" rel="stylesheet"/>
+<link href="{% static 'images/shop/woocommerce.css' %}" id="rising-bamboo-woocommerce-style-css" media="all" rel="stylesheet"/>
+<style id="rising-bamboo-woocommerce-style-inline-css">
+ @font-face {
+			font-family: "star";
+			src: url("#");
+			src: url("#") format("embedded-opentype"),
+			url("#") format("woff"),
+			url("#") format("truetype"),
+			url("#") format("svg");
+			font-weight: normal;
+			font-style: normal;
+			font-display: swap;
+		}
+/*# sourceURL=rising-bamboo-woocommerce-style-inline-css */
+</style>
+<link href="#" rel="https://api.w.org/"/>
+<link href="#" rel="EditURI" title="RSD" type="application/rsd+xml"/>
+<style>
+ .woocommerce-product-gallery{ opacity: 1 !important; }
+</style>
+<style>
+ .e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+</style>
+<link href="#" rel="icon" sizes="32x32"/>
+<link href="#" rel="icon" sizes="192x192"/>
+<link href="#" rel="apple-touch-icon"/>
+<style id="kirki-inline-styles">
+ body{font-weight:400;}h1,h2,h3,h4,h5,h6,[class*="hint--"]:after, .main-title, .title, .heading, .heading-typography, .elementor-accordion .elementor-tab-title a, .elementor-counter .elementor-counter-title{font-family:Bai Jamjuree;font-weight:700;letter-spacing:0em;line-height:1.5rem;}h1{font-size:3rem;}h2{font-size:2.25rem;}h3{font-size:1.75rem;}h4{font-size:1.125rem;}h5{font-size:1rem;}h6{font-size:0.75rem;}b, strong{font-weight:700;}button, input[type="button"], input[type="reset"], input[type="submit"], .wp-block-button__link, .rev-btn, .tm-button, .button, .elementor-button{font-family:Bai Jamjuree;font-size:12px;font-weight:600;letter-spacing:0em;text-transform:uppercase;}input[type='text'], input[type='email'], input[type='url'], input[type='password'], input[type='search'], input[type='number'], input[type='tel'], select, textarea, .woocommerce .select2-container--default .select2-selection--single, .woocommerce .select2-container--default .select2-search--dropdown .select2-search__field, .elementor-field-group .elementor-field-textual{font-family:Bai Jamjuree;font-size:12px;font-weight:400;letter-spacing:0em;}/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* thai */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Bai Jamjuree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(#) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+ .tippy-box[data-animation=scale][data-placement^=top]{transform-origin:bottom}.tippy-box[data-animation=scale][data-placement^=bottom]{transform-origin:top}.tippy-box[data-animation=scale][data-placement^=left]{transform-origin:right}.tippy-box[data-animation=scale][data-placement^=right]{transform-origin:left}.tippy-box[data-animation=scale][data-state=hidden]{opacity:0;transform:scale(.5)}
+</style>
+<style>
+ .tippy-box[data-animation=fade][data-state=hidden]{opacity:0}[data-tippy-root]{max-width:calc(100vw - 10px)}.tippy-box{background-color:#333;border-radius:4px;color:#fff;font-size:14px;line-height:1.4;outline:0;position:relative;transition-property:transform,visibility,opacity;white-space:normal}.tippy-box[data-placement^=top]>.tippy-arrow{bottom:0}.tippy-box[data-placement^=top]>.tippy-arrow:before{border-top-color:initial;border-width:8px 8px 0;bottom:-7px;left:0;transform-origin:center top}.tippy-box[data-placement^=bottom]>.tippy-arrow{top:0}.tippy-box[data-placement^=bottom]>.tippy-arrow:before{border-bottom-color:initial;border-width:0 8px 8px;left:0;top:-7px;transform-origin:center bottom}.tippy-box[data-placement^=left]>.tippy-arrow{right:0}.tippy-box[data-placement^=left]>.tippy-arrow:before{border-left-color:initial;border-width:8px 0 8px 8px;right:-7px;transform-origin:center left}.tippy-box[data-placement^=right]>.tippy-arrow{left:0}.tippy-box[data-placement^=right]>.tippy-arrow:before{border-right-color:initial;border-width:8px 8px 8px 0;left:-7px;transform-origin:center right}.tippy-box[data-inertia][data-state=visible]{transition-timing-function:cubic-bezier(.54,1.5,.38,1.11)}.tippy-arrow{color:#333;height:16px;width:16px}.tippy-arrow:before{border-color:#0000;border-style:solid;content:"";position:absolute}.tippy-content{padding:5px 9px;position:relative;z-index:1}
+</style>
+
+<style>
+/* Restored Local Fonts */
+@font-face {
+    font-family: 'rbb-icons';
+    src: url('{% static "images/shop/rbb-icons.woff2" %}') format('woff2'),
+         url('{% static "images/shop/rbb-icons.woff" %}') format('woff'),
+         url('{% static "images/shop/rbb-icons.ttf" %}') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+@font-face {
+    font-family: 'star';
+    src: url('{% static "images/shop/star.eot" %}');
+    src: url('{% static "images/shop/star.eot?#iefix" %}') format('embedded-opentype'),
+         url('{% static "images/shop/star.woff" %}') format('woff'),
+         url('{% static "images/shop/star.ttf" %}') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Global Aesthetic Overrides to fix white backgrounds */
+body, .ecommax-shop-wrapper, .site-main, .rbb-product-catalog, .rbb-sidebar-shop-filter, .widget-content, .item-product, #page, .site, .site-content, .hfeed, .woocommerce, .products, .type-product {
+    background-color: transparent !important;
+    color: #f3f4f6 !important;
+}
+.ecommax-shop-wrapper {
+    background-color: #000000 !important;
+}
+.widget-title, .product_name a, .price {
+    color: #ffffff !important;
+}
+.item-product {
+    background-color: #111111 !important;
+    border: 1px solid rgba(207, 158, 70, 0.2) !important;
+}
+.item-product:hover {
+    border-color: #cf9e46 !important;
+}
+.tippy-box {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+</style>
+
+
+<!-- Lucide Icon Patch -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* Hide the broken pseudo-elements from missing Ecommax fonts */
+[class^="rbb-icon-"]::before, 
+[class*=" rbb-icon-"]::before {
+    content: none !important;
+}
+/* Ensure the injected Lucide SVG inherits color and sizes correctly */
+.lucide {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1em;
+    height: 1em;
+    stroke-width: 2;
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Map Ecommax icon classes to Lucide icon names
+    const iconMap = {
+        'rbb-icon-direction-39': 'chevron-right',
+        'rbb-icon-direction-42': 'chevron-down',
+        'rbb-icon-direction-51': 'chevrons-up-down',
+        'rbb-icon-home-filled-2': 'home',
+        'rbb-icon-menu-13': 'sliders-horizontal',
+        'rbb-icon-quickview-popup-1': 'eye',
+        'rbb-icon-settings-outline2': 'sliders-horizontal',
+        'rbb-icon-settings-outline3': 'sliders-horizontal',
+        'rbb-icon-shopping-cart-3': 'shopping-cart',
+        'rbb-icon-view-grid-1': 'grid-3x3',
+        'rbb-icon-view-grid-2': 'layout-grid',
+        'rbb-icon-view-list-2': 'list',
+        'rbb-icon-wishlist-8': 'heart',
+        'rbb-icon-wishlist-6': 'heart',
+        'rbb-icon-wishlist-1': 'heart',
+        'rbb-icon-compare-1': 'arrow-left-right',
+        'rbb-icon-compare-2': 'arrow-left-right',
+        'rbb-icon-search-1': 'search',
+        'rbb-icon-account-login-1': 'user',
+        'rbb-icon-account-login-2': 'user'
+    };
+
+    // Find all elements with an rbb-icon-* class
+    const iconElements = document.querySelectorAll('[class*="rbb-icon-"]');
+    
+    iconElements.forEach(el => {
+        // Find which rbb-icon class it has
+        const classes = Array.from(el.classList);
+        const rbbClass = classes.find(c => c.startsWith('rbb-icon-'));
+        
+        if (rbbClass && iconMap[rbbClass]) {
+            // Add the data-lucide attribute
+            el.setAttribute('data-lucide', iconMap[rbbClass]);
+            // Optional: remove the rbb class so it doesn't conflict
+            // el.classList.remove(rbbClass); 
+            // We'll keep it for layout but the CSS hides the ::before
+        }
+    });
+
+    // Initialize Lucide icons
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+    
+    // For elements added dynamically via HTMX or AJAX, we can run this again
+    document.body.addEventListener('htmx:afterSwap', function() {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+});
+</script>
+
+
+<style>
+/* Aggressive Hover Fixes */
+.item-product:hover {
+    background-color: transparent !important;
+}
+.item-product:hover .product-content, .product-inner:hover, .product-content:hover, .product-thumbnail:hover {
+    background-color: transparent !important;
+}
+.rbb-load-more, .tag-cloud-link, .filter-all, .all-tag {
+    background-color: #111111 !important;
+    color: #9ca3af !important;
+}
+.rbb-load-more:hover, .tag-cloud-link:hover {
+    background-color: #cf9e46 !important;
+    color: #000000 !important;
+}
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const gridBtns = document.querySelectorAll('.grid_3, .grid_2, .list, .grid_4, .grid_5');
+    const container = document.querySelector('.rbb-woo-products > .items') || document.querySelector('.rbb-woo-products');
+    
+    if (gridBtns.length && container) {
+        gridBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class from all
+                gridBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                this.classList.add('active');
+                
+                // Get type from class
+                if (this.classList.contains('list')) {
+                    container.classList.remove('items-2', 'items-3', 'items-4', 'items-5');
+                    container.classList.add('items-1', 'list-view');
+                } else if (this.classList.contains('grid_2')) {
+                    container.classList.remove('items-1', 'items-3', 'items-4', 'items-5', 'list-view');
+                    container.classList.add('items-2');
+                } else if (this.classList.contains('grid_3')) {
+                    container.classList.remove('items-1', 'items-2', 'items-4', 'items-5', 'list-view');
+                    container.classList.add('items-3');
+                } else if (this.classList.contains('grid_4')) {
+                    container.classList.remove('items-1', 'items-2', 'items-3', 'items-5', 'list-view');
+                    container.classList.add('items-4');
+                } else if (this.classList.contains('grid_5')) {
+                    container.classList.remove('items-1', 'items-2', 'items-3', 'items-4', 'list-view');
+                    container.classList.add('items-5');
+                }
+            });
+        });
+    }
+});
+</script>
+
+{% endblock %}
+
+{% block content %}
+<div class="ecommax-shop-wrapper">
+ <div class="pace pace-inactive">
+  <div class="pace-progress" data-progress="99" data-progress-text="100%" style="transform: translate3d(100%, 0px, 0px);">
+   <div class="pace-progress-inner">
+   </div>
+  </div>
+  <div class="pace-activity">
+  </div>
+ </div>
+ <div class="site" id="ecommax-page">
+  <div class="rbb-page-title default both lg:py-40 py-20" id="rbb-page-title">
+   <div class="container mx-auto">
+    <h1 class="heading font-extrabold uppercase md:text-[1.875rem] text-[1rem] text-center mb-[14px]">
+     Shop
+    </h1>
+    <div class="rbb-breadcrumb text-xs text-center">
+     <a href="#">
+      Home
+     </a>
+     <span class="delimiter px-2.5 rbb-icon-direction-39">
+     </span>
+     Shop
+    </div>
+   </div>
+  </div>
+  <div class="container mx-auto">
+   <div class="content-categories-top xl:px-28 lg:px-24 lg:-mt-[113px] md:mt-20 mt-16 relative overflow-hidden">
+    <div class="content-categories flex rbb-slick-el slick-initialized slick-slider" data-slick='{
+				"dots": false,
+				"nav": true,
+				"slidesToShow": 5,
+				"slidesToScroll": 1,
+				"infinite": false,
+				"responsive": [
+					{
+						"breakpoint": 1310,
+						"settings": {
+							"slidesToShow": 3
+						}
+					},
+					{
+						"breakpoint": 992,
+						"settings": {
+							"slidesToShow": 3
+							}
+						},
+					{
+						"breakpoint": 768,
+						"settings": {
+							"slidesToShow": 2
+						}
+					}
+				]
+			}'>
+     <button aria-disabled="false" aria-label="Previous" class="slick-prev slick-arrow" style="" type="button">
+      Previous
+     </button>
+     <div class="slick-list draggable">
+      <div class="slick-track" style="opacity: 1; width: 2000px; transform: translate3d(-750px, 0px, 0px);">
+       <div aria-hidden="true" class="slick-slide" data-slick-index="0" style="width: 250px;" tabindex="-1">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="-1">
+             <img alt="Audio" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat7.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="-1">
+              Audio
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             20 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="true" class="slick-slide" data-slick-index="1" style="width: 250px;" tabindex="-1">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="-1">
+             <img alt="Camera" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat-4.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="-1">
+              Camera
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             5 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="true" class="slick-slide" data-slick-index="2" style="width: 250px;" tabindex="-1">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="-1">
+             <img alt="Computers" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat-8.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="-1">
+              Computers
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             15 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="false" class="slick-slide slick-current slick-active" data-slick-index="3" style="width: 250px;">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="0">
+             <img alt="Drone" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat-6.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="0">
+              Drone
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             7 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="false" class="slick-slide slick-active" data-slick-index="4" style="width: 250px;">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="0">
+             <img alt="Electronics" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat-3.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="0">
+              Electronics
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             11 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="false" class="slick-slide slick-active" data-slick-index="5" style="width: 250px;">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="0">
+             <img alt="Smartphone" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/smartphone.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="0">
+              Smartphone
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             12 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="false" class="slick-slide slick-active" data-slick-index="6" style="width: 250px;">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="0">
+             <img alt="Smartwatch" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat-5.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="0">
+              Smartwatch
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             13 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div aria-hidden="false" class="slick-slide slick-active" data-slick-index="7" style="width: 250px;">
+        <div>
+         <div class="items items-5 px-[10px] py-[10px]" style="width: 100%; display: inline-block;">
+          <div class="item-product-cat-content text-center bg-brand-card">
+           <div class="img-cate inline-block overflow-hidden pb-4">
+            <a href="#" tabindex="0">
+             <img alt="Tablet" class="w-full duration-300 max-h-[80px]" src="{% static 'images/shop/cat-1.png' %}"/>
+            </a>
+           </div>
+           <div class="content">
+            <h4 class="item-title text-base">
+             <a class="text-sm" href="#" tabindex="0">
+              Tablet
+             </a>
+            </h4>
+            <div class="pt-[5px] text-sm">
+             6 Products
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <button aria-disabled="true" aria-label="Next" class="slick-next slick-arrow slick-disabled" style="" type="button">
+      Next
+     </button>
+    </div>
+   </div>
+  </div>
+  <main class="site-main container mx-auto lg:flex grid" id="rbb-primary">
+   <h2 class="sidebar-filter mt-[100px] text-xl lg:hidden uppercase">
+    <i class="rbb-icon-settings-outline2 text-sm mr-2">
+    </i>
+    Filter By
+   </h2>
+   <div class="rbb-sidebar-shop-filter backdrop rbb-sidebar-shop-filter-left lg:w-[25%] md:w-[35%] w-full md:py-[100px] pb-[100px] lg:pr-[30px] md:pr-[30px]">
+    <h2 class="rbb-sidebar-shop-filter-title whitespace-nowrap md:pt-2 pb-[23px] text-xl uppercase flex items-center">
+     <i class="rbb-icon-settings-outline2 text-sm mr-2">
+     </i>
+     Filter By
+    </h2>
+    <div class="overflow-hidden w-full">
+     <div class="rbb-active-filters-bar" id="rbb-active-filters-bar">
+     </div>
+    </div>
+    <div class="sidebar-shop-filter-widget rbb-widget--product-categories" id="rbb-widget--product-categories-2">
+     <div class="sidebar-shop-filter-group">
+      <h5 class="widget-title sidebar-shop-filter-title cursor-pointer pb-[15px] act">
+       Categories
+       <i class="rbb-icon-direction-42 float-right text-[10px] text-[#222] leading-[23px] font-bold">
+       </i>
+      </h5>
+      <div class="widget-content" data-instance='{"title":"Categories","order_by":"name","display":"dropdown","multiple_choose":"yes","count":1,"hierarchical":1,"hide_empty":0}'>
+       <div class="widget-content-inner">
+        <ul class="level-0">
+         {% for category in categories %}
+         <li class="term-210 item relative">
+          <a class="filter-link" href="?category={{category.slug}}">
+           {{category.name}}
+           <span class="text-[#909090] text-xs font-light">
+           </span>
+          </a>
+         </li>
+         {% endfor %}
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="sidebar-shop-filter-widget rbb-widget--price-filters" id="rbb-widget--price-filters-2">
+     <div class="sidebar-shop-filter-group">
+      <h5 class="widget-title sidebar-shop-filter-title cursor-pointer pb-[15px] act">
+       Price
+       <i class="rbb-icon-direction-42 float-right text-[10px] text-[#222] leading-[23px] font-bold">
+       </i>
+      </h5>
+      <div class="widget-content" data-instance='{"title":"Price","display":"slider","step":100}'>
+       <div class="widget-content-inner">
+        <div class="rbb-price-filter relative pt-[14px]" data-price-gap="47">
+         <div class="rbb-price-filter__slider h-[7px] relative rounded-[5px] bg-[#fff] z-[2] border border-[#ababab]">
+          <div class="progress -top-[1px] -bottom-[1px] absolute rounded-[5px] bg-[color:var(--rbb-general-primary-color)] border border-[color:var(--rbb-general-primary-color)]" style="left: 0%; right: 0%">
+          </div>
+         </div>
+         <div class="rbb-price-filter__range-input leading-[15px] mx-[1px] text-[0.625rem] font-semibold relative pb-[30px] mb-7">
+          <input autocomplete="off" class="rbb-price-filter__range-min bg-transparent z-[3] absolute w-full h-[7px] top-[-7px] pointer-events-none appearance-none" max="517" min="0" step="47" type="range" value="0"/>
+          <input autocomplete="off" class="rbb-price-filter__range-max bg-transparent z-[3] absolute w-full h-[7px] top-[-7px] pointer-events-none appearance-none" max="517" min="0" step="47" type="range" value="517"/>
+          <span class="absolute bottom-0 left-0">
+           <span class="woocommerce-Price-amount amount">
+            <span class="woocommerce-Price-currencySymbol">
+             $
+            </span>
+            0.00
+           </span>
+          </span>
+          <span class="absolute bottom-0 right-0">
+           <span class="woocommerce-Price-amount amount">
+            <span class="woocommerce-Price-currencySymbol">
+             $
+            </span>
+            517.00
+           </span>
+          </span>
+         </div>
+         <div class="rbb-price-filter__input items-center font-medium overflow-hidden text-[0.75rem]">
+          <div class="w-full leading-6 h-6 mb-4">
+           <span>
+            Ranger ($):
+           </span>
+           <span class="inline-flex items-center pl-1">
+            <input autocomplete="off" class="rbb-price-filter__input-min max-w-[60px] min-w-[50px] focus:outline-none inline border-none m-0 p-0 arrow-hide" max="517" min="0" type="number" value="0"/>
+           </span>
+           <span class="pr-8">
+            -
+           </span>
+           <span class="inline-flex items-center">
+            <input autocomplete="off" class="rbb-price-filter__input-max max-w-[60px] min-w-[50px] inline border-none m-0 p-0 arrow-hide" max="517" min="0" type="number" value="517"/>
+           </span>
+          </div>
+          <a class="mb-2.5 button filter-link duration-300 text-[color:var(--rbb-general-button-color)] hover:text-[color:var(--rbb-general-button-hover-color)] bg-[color:var(--rbb-general-button-bg-color)] hover:bg-[color:var(--rbb-general-button-bg-hover-color)] inline-block text-sm rounded-[3px] px-5 h-9 leading-9 mr-0 ml-auto" href="#">
+           Filter
+          </a>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="sidebar-shop-filter-widget rbb-widget--product-brands" id="rbb-widget--product-brands-2">
+     <div class="sidebar-shop-filter-group">
+      <h5 class="widget-title sidebar-shop-filter-title cursor-pointer pb-[15px] act">
+       Brands
+       <i class="rbb-icon-direction-42 float-right text-[10px] text-[#222] leading-[23px] font-bold">
+       </i>
+      </h5>
+      <div class="widget-content" data-instance='{"title":"Brands","order_by":"name","multiple_choose":"yes","hide_empty":1,"count":1,"display":"dropdown"}'>
+       <div class="widget-content-inner">
+        <ul class="level-0">
+         {% for brand in brands %}
+         <li class="item-257 item relative">
+          <a class="filter-link" href="?brand={{brand.slug}}">
+           {{brand.name}}
+           <span class="text-[#909090] text-xs font-light">
+           </span>
+          </a>
+         </li>
+         {% endfor %}
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="sidebar-shop-filter-widget rbb-widget--attribute-filter" id="rbb-widget--attribute-filter-3">
+     <div class="sidebar-shop-filter-group">
+      <h5 class="widget-title sidebar-shop-filter-title cursor-pointer pb-[15px] act">
+       Storage
+       <i class="rbb-icon-direction-42 float-right text-[10px] text-[#222] leading-[23px] font-bold">
+       </i>
+      </h5>
+      <div class="widget-content" data-instance='{"title":"Size","attribute":"size","multiple_choose":"no","query_type":"or","display":"list","list_style":"checkbox","count":1}'>
+       <div class="widget-content-inner">
+        <ul class="rbb-filter-attribute-pa_size">
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           1 TB
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (2)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           128 GB
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (2)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           256 GB
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (2)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           38 mm
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (1)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           40 mm
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (1)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           42 mm
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (1)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           44 mm
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (1)
+           </span>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item pt-3 first:pt-1 mb-2 pl-1.5 block checkbox-style">
+          <a class="filter-link relative block pl-[34px] text-[color:var(--rbb-general-body-text-color)] hover:text-[color:var(--rbb-general-link-hover-color)]" href="#">
+           512 GB
+           <span class="filter-count text-[#909090] text-xs font-light">
+            (2)
+           </span>
+          </a>
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="sidebar-shop-filter-widget rbb-widget--product-rating" id="rbb-widget--product-rating-3">
+     <div class="sidebar-shop-filter-group">
+      <h5 class="widget-title sidebar-shop-filter-title cursor-pointer pb-[15px] act">
+       Ratings
+       <i class="rbb-icon-direction-42 float-right text-[10px] text-[#222] leading-[23px] font-bold">
+       </i>
+      </h5>
+      <div class="widget-content" data-instance='{"title":"Ratings","count":1}'>
+       <div class="widget-content-inner">
+        <ul class="rbb-filter-rating">
+         <li class="wc-layered-nav-rating pl-[34px] h-[22px] pt-1 mb-4 last:mb-0 relative">
+          <a class="filter-link flex items-center text-[#909090]" href="#">
+           <span class="star-rating block mr-1">
+            <span style="width:100%">
+             Rated
+             <strong>
+              5
+             </strong>
+             out of 5
+            </span>
+           </span>
+           <span class="text-xs font-light">
+            (1)
+           </span>
+          </a>
+         </li>
+         <li class="wc-layered-nav-rating pl-[34px] h-[22px] pt-1 mb-4 last:mb-0 relative">
+          <a class="filter-link flex items-center text-[#909090]" href="#">
+           <span class="star-rating block mr-1">
+            <span style="width:80%">
+             Rated
+             <strong>
+              4
+             </strong>
+             out of 5
+            </span>
+           </span>
+           <span class="text-xs font-light">
+            (1)
+           </span>
+          </a>
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="sidebar-shop-filter-widget rbb-widget--attribute-filter" id="rbb-widget--attribute-filter-4">
+     <div class="sidebar-shop-filter-group">
+      <h5 class="widget-title sidebar-shop-filter-title cursor-pointer pb-[15px] act">
+       Condition
+       <i class="rbb-icon-direction-42 float-right text-[10px] text-[#222] leading-[23px] font-bold">
+       </i>
+      </h5>
+      <div class="widget-content" data-instance='{"title":"Colors","attribute":"color","multiple_choose":"yes","query_type":"and","display":"list","list_style":"swatches","count":0}'>
+       <div class="widget-content-inner">
+        <ul class="rbb-filter-attribute-pa_color">
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #e70019">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #000000">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #232d44">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #111111">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #e238c2">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-inherit">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #111111">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #601a35">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #b0e0e6">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #0000ff">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #ffd700">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #e0ffff">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #7fffd4">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #87cefa">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #2f4f4f">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #a52a2a">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #ffa500">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #008000">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #ffff00">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #fff8dc">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #da70d6">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #ffc0cb">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #ff6347">
+            </span>
+           </div>
+          </a>
+         </li>
+         <li class="rbb-attribute-filter-item item inline-block float-left m-1.5">
+          <a class="filter-link h-[30px]" href="#">
+           <div class="rounded-full h-[30px] w-[30px] duration-150 border-[1px] block border-transparent">
+            <span class="inline-block w-full h-full rounded-full" style=" background-color: #87ceeb">
+            </span>
+           </div>
+          </a>
+         </li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div class="rbb-product-catalog md:py-[100px] pt-[80px] pb-[50px] category-right lg:w-[75%] md:w-[65%] w-full">
+    <div class="flex items-center category-top-bar mb-[30px]">
+     <div class="woocommerce-notices-wrapper">
+     </div>
+     <div class="flex justify-center items-center">
+      <div class="grid-list flex justify-center items-center text-center mr-7 text-lg text-[color:var(--rbb-general-button-color)]">
+       <span class="grid_3 w-[46px] h-[46px] leading-[50px] mr-1.5 rounded" data-type="grid_3">
+        <i class="rbb-icon-view-grid-2">
+        </i>
+       </span>
+       <span class="grid_2 w-[46px] h-[46px] leading-[50px] mr-1.5 rounded" data-type="grid_2">
+        <i class="rbb-icon-view-grid-1">
+        </i>
+       </span>
+       <span class="list w-[46px] h-[46px] leading-[50px] rounded active" data-type="grid_1">
+        <i class="rbb-icon-view-list-2">
+        </i>
+       </span>
+      </div>
+      <p aria-hidden="false" class="woocommerce-result-count mb-0 text-xs">
+       Showing 12 of 48 results
+      </p>
+     </div>
+     <div class="ml-auto mr-0">
+      <div class="woocommerce-ordering pwb-dropdown dropdown relative">
+       <div class="rbb-accordion__title flex h-[46px] leading-10 min-w-[165px] rounded-[4px] items-center relative cursor-pointer" data-sortby-filter="" data-toggle="dropdown">
+        <span class="sort-by__label text-xs font-semibold text-[color:var(--rbb-general-link-color)]">
+         Default sorting
+        </span>
+        <i class="rbb-icon-direction-42 text-[10px] text-[#222] font-bold pl-5 ml-auto mr-0">
+        </i>
+       </div>
+       <div class="rbb-accordion__content bg-brand-card absolute hidden z-20 left-auto right-0 min-w-[250px] pt-4 px-4 rounded-b-[10px] rounded-tl-[10px] -mt-[1px] shadow-[10px_10px_10px_rgba(0,0,0,0.1)] border border-[#e4e4e4]">
+        <div class="item duration-300 ease-out mb-[15px] active" data-sortby-item="" data-value="Default sorting">
+         <a class="flex duration-300" href="#">
+          <span class="w-5 h-5 rounded-full border border-[color:var(--rbb-general-button-bg-color)] mr-[15px] duration-150">
+          </span>
+          Default sorting
+         </a>
+        </div>
+        <div class="item duration-300 ease-out mb-[15px]" data-sortby-item="" data-value="Sort by popularity">
+         <a class="flex duration-300" href="#">
+          <span class="w-5 h-5 rounded-full border border-[color:var(--rbb-general-button-bg-color)] mr-[15px] duration-150">
+          </span>
+          Sort by popularity
+         </a>
+        </div>
+        <div class="item duration-300 ease-out mb-[15px]" data-sortby-item="" data-value="Sort by average rating">
+         <a class="flex duration-300" href="#">
+          <span class="w-5 h-5 rounded-full border border-[color:var(--rbb-general-button-bg-color)] mr-[15px] duration-150">
+          </span>
+          Sort by average rating
+         </a>
+        </div>
+        <div class="item duration-300 ease-out mb-[15px]" data-sortby-item="" data-value="Sort by latest">
+         <a class="flex duration-300" href="#">
+          <span class="w-5 h-5 rounded-full border border-[color:var(--rbb-general-button-bg-color)] mr-[15px] duration-150">
+          </span>
+          Sort by latest
+         </a>
+        </div>
+        <div class="item duration-300 ease-out mb-[15px]" data-sortby-item="" data-value="Sort by price: low to high">
+         <a class="flex duration-300" href="#">
+          <span class="w-5 h-5 rounded-full border border-[color:var(--rbb-general-button-bg-color)] mr-[15px] duration-150">
+          </span>
+          Sort by price: low to high
+         </a>
+        </div>
+        <div class="item duration-300 ease-out mb-[15px]" data-sortby-item="" data-value="Sort by price: high to low">
+         <a class="flex duration-300" href="#">
+          <span class="w-5 h-5 rounded-full border border-[color:var(--rbb-general-button-bg-color)] mr-[15px] duration-150">
+          </span>
+          Sort by price: high to low
+         </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="products-category rbb-product-content rbb_woo_products products flex flex-wrap -mx-6 px-[9px] overflow-hidden grid_1" style="">
+     {% for variant in variants %}
+     <div class="item md:px-[15px] px-1.5 !flex justify-center h-auto">
+      <div class="item-product" style="">
+       <div class="relative rounded-[10px] z-10 content-product-category">
+        <div class="thumbnail-container relative rounded-[10px] fade_in_image hover-images">
+         <a class="relative block overflow-hidden rounded-[10px]" href="{% url 'store:product_detail' variant.product.slug %}">
+          <img alt="Aenean Minii Portable Droness Quadcopters" class="max-w-full w-full" decoding="async" height="600" loading="lazy" sizes="(max-width: 600px) 100vw, 600px" src="{% if variant.product.images.first %}{{ variant.product.images.first.image.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}" srcset="" width="600"/>
+         </a>
+         <div class="product_button absolute flex items-center justify-center w-full">
+          <div class="quickview-icon">
+           <span class="product_quick-view md:flex hidden mb-[5px]">
+            <a class="quick-view quick-view-button quick-view-9721" data-product-id="9721" data-tooltips="Quick View" href="{% url 'store:product_detail' variant.product.slug %}">
+             Quick View
+             <i class="text-center rounded-full block rbb-icon-quickview-popup-1">
+             </i>
+            </a>
+           </span>
+          </div>
+          <div class="wishlist-icon">
+           <div class="woosw-wishlist mb-[5px]" data-tooltips="Wishlist">
+            <button aria-label="Add to wishlist" class="woosw-btn woosw-btn-9721 product-single-wishlist woosw-btn-has-icon woosw-btn-icon-only" data-id="9721" data-product_image="#" data-product_name="Aenean Minii Portable Droness Quadcopters">
+             <span class="woosw-btn-icon woosw-icon-8">
+             </span>
+            </button>
+           </div>
+          </div>
+          <div class="compare-icon">
+           <div class="wooscp-compare mb-[5px]" data-tooltips="Compare">
+            <button class="woosc-btn woosc-btn-9721 woosc-btn-has-icon woosc-btn-icon-text" data-id="9721" data-product_id="9721" data-product_image="#" data-product_name="Aenean Minii Portable Droness Quadcopters" data-text="Compare" data-text_added="Compare">
+             <span class="woosc-btn-icon woosc-icon-19">
+             </span>
+             <span class="woosc-btn-text">
+              Compare
+             </span>
+            </button>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="product_info w-full px-5 pb-9 mt-6">
+         <div class="title-category uppercase font-bold pb-[6px]">
+          <a class="text-xs duration-300 text-[#cdcdcd] hover:text-[color:var(--rbb-general-primary-color)]" href="#">
+           Camera
+          </a>
+         </div>
+         <a class="product_name line-clamp-2 xl:text-[0.875rem] text-[0.8125rem] font-semibold mb-2" href="{% url 'store:product_detail' variant.product.slug %}">
+          Aenean Minii Portable Droness Quadcopters
+         </a>
+         <div class="product_ratting text-amber-400 flex items-center mb-3">
+          <div aria-label="Rated 0 out of 5" class="star-rating" role="img">
+           <span style="width:0%">
+            Rated
+            <strong class="rating">
+             0
+            </strong>
+            out of 5
+           </span>
+          </div>
+          <span class="ratting-count text-[#5e5e5e] font-medium ml-1 text-[10px]">
+           (0)
+          </span>
+         </div>
+         <div class="product_price text-base font-bold product_price">
+          ₦ {{ variant.price|floatformat:0|intcomma }}
+         </div>
+         <div class="short_description hidden pt-[22px] mb-6 leading-6">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet suscipit neque. Praesent quis sapien semper, pulvinar est a, vulputate diam. Nam volutpat, ante ac pellentesque suscipit,...
+         </div>
+         <div class="list-add-to-cart hidden">
+          <button class="button product_type_simple add_to_cart_button ajax_add_to_cart border-none cursor-pointer" hx-headers='{"X-CSRFToken": "{ csrf_token }"}' hx-indicator="#cart-spinner" hx-post="{% url 'orders:cart_add' %}" hx-target="#cart-drawer-content" hx-vals='{"variant_id": { variant.id }, "quantity": 1}'>
+           Add to cart
+          </button>
+         </div>
+        </div>
+        <div class="product__bottom w-full relative pb-2 pt-5" style="height: 0px; opacity: 0; visibility: hidden;">
+         <div class="product_custom_field px-5 pb-5">
+          <div class="product_stock mb-3 text-xs">
+           <span class="stock in-stock">
+            150 Products in stock
+           </span>
+          </div>
+          <div class="product_info_custom_field">
+           <div class="data-item flex items-center ml-1">
+            <span class="icon-checklist w-[12px] h-[12px] inline-flex">
+            </span>
+            <span class="block ml-4 text-xs font-normal leading-6 text-[color:var(--rbb-general-body-text-color)]">
+             3 Years Warranty
+            </span>
+           </div>
+           <div class="data-item flex items-center ml-1">
+            <span class="icon-checklist w-[12px] h-[12px] inline-flex">
+            </span>
+            <span class="block ml-4 text-xs font-normal leading-6 text-[color:var(--rbb-general-body-text-color)]">
+             Genuine Guaranteed
+            </span>
+           </div>
+           <div class="data-item flex items-center ml-1">
+            <span class="icon-checklist w-[12px] h-[12px] inline-flex">
+            </span>
+            <span class="block ml-4 text-xs font-normal leading-6 text-[color:var(--rbb-general-body-text-color)]">
+             Free Shipping From USA
+            </span>
+           </div>
+          </div>
+         </div>
+         <a aria-label="Add to cart: &ldquo;Aenean Minii Portable Droness Quadcopters&rdquo;" class="button product_type_simple add_to_cart_button ajax_add_to_cart" data-product_id="9721" data-product_sku="electronic-1" data-quantity="1" data-success_message="&ldquo;Aenean Minii Portable Droness Quadcopters&rdquo; has been added to your cart" href="#" rel="nofollow" role="button">
+          <div class="add-to-cart-icon relative text-center" data-tooltips="Add to Cart">
+           Add to Cart
+           <i class="rbb-icon rbb-icon-shopping-cart-3">
+           </i>
+          </div>
+         </a>
+        </div>
+       </div>
+       <div class="product__bottom-fade" style="height: 342px;">
+       </div>
+      </div>
+     </div>
+     {% empty %}
+&lt;div class='w-full text-center py-10'&gt;No products found.&lt;/div&gt;
+{% endfor %}
+    </div>
+    <nav class="woocommerce-pagination rbb-woo-pagination text-center" data-type="load_more">
+     <div class="pagination_count mb-[15px] pt-6 text-xs">
+      Showing
+      <strong>
+       12
+      </strong>
+      of
+      <strong>
+       48
+      </strong>
+      products
+     </div>
+     <div class="pagination_bar bg-[#111111] relative h-[7px] rounded-[7px] mx-auto mb-[30px] max-w-[250px]">
+      <span class="progress bg-[color:var(--rbb-general-primary-color)] absolute left-0 h-[7px] top-0 rounded-[7px]" style="width: 25%;">
+      </span>
+     </div>
+     <button class="text-center h-12 px-5 rounded-[4px] min-w-[250px] rbb-load-more duration-300 text-[color:var(--rbb-general-heading-color)] hover:text-white bg-[#111111] hover:bg-[color:var(--rbb-general-primary-color)] text-[10px]" data-url="#">
+      Load more items
+     </button>
+    </nav>
+   </div>
+  </main>
+  <div class="category-bottom-widget rbb-widget--product-tags" id="rbb-widget--product-tags-2">
+   <div class="container mx-auto overflow-hidden">
+    <h5 class="widget-title sidebar-category-bottom mb-7">
+     All Tags :
+    </h5>
+    <div class="widget-content" data-instance='{"title":"All Tags :","order_by":"name","display":"list","multiple_choose":"yes","count":1,"hide_empty":0}'>
+     <div class="widget-content-inner">
+      <ul class="level-0">
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Air Puifier
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Apple
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Audio
+         <span class="pl-1">
+          (10)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Battery
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Bluetooth
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Camera
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Charger
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Drone
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Electronics
+         <span class="pl-1">
+          (2)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Headphone
+         <span class="pl-1">
+          (9)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Iron
+         <span class="pl-1">
+          (18)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Micro
+         <span class="pl-1">
+          (29)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Microwave
+         <span class="pl-1">
+          (24)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Oppo
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Power
+         <span class="pl-1">
+          (13)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Refrigerator
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Samsung
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Smart
+         <span class="pl-1">
+          (29)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Smartphone
+         <span class="pl-1">
+          (13)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Smartwatch
+         <span class="pl-1">
+          (25)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Treble
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Vacuum
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Watches
+         <span class="pl-1">
+          (19)
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Wireless
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+       <li class="item mr-2.5 inline-block float-left mb-2.5">
+        <a class="h-[42px] leading-[42px] rounded-[4px] bg-brand-card md:px-[30px] px-5 block text-[11px] duration-300 border border-[#dbdbdb] text-[color:var(--rbb-general-body-text-color)] hover:text-white hover:bg-[color:var(--rbb-general-primary-color)]" href="#">
+         Xiaomi
+         <span class="pl-1">
+         </span>
+        </a>
+       </li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="canvas-overlay absolute inset-0 opacity-0 duration-300 invisible backdrop">
+  <div class="rbb-modal-backdrop">
+  </div>
+ </div>
+ <div class="canvas-overlay2 absolute inset-0 opacity-0 duration-300 invisible backdrop">
+  <div class="rbb-modal-backdrop">
+  </div>
+ </div>
+ <div class="canvas-overlay3 absolute inset-0 opacity-0 duration-300 invisible backdrop">
+  <div class="rbb-modal-backdrop">
+  </div>
+ </div>
+ <div class="filter-overlay absolute inset-0 opacity-0 duration-300 invisible">
+ </div>
+ <div class="canvas-menu shadow-[10px_0_15px_0_rgba(0,0,0,0.1)]" id="mobile_menu">
+ </div>
+ <div class="canvas-menu-verticalmenu shadow-[10px_0_15px_0_rgba(0,0,0,0.1)]" id="mobile_vertical_menu">
+  <button aria-label="close modal" class="rbb-close-modal w-12 h-12 rounded-full mx-auto bg-brand-card text-xl flex items-center justify-center relative mt-[74px] mb-[100px] text-center cursor-pointer" tabindex="0">
+  </button>
+ </div>
+ <div class="canvas-menu" id="mobile_vertical_menu_1">
+ </div>
+ <div class="woosc-popup woosc-search">
+  <div class="woosc-popup-inner">
+   <div class="woosc-popup-content">
+    <div class="woosc-popup-content-inner">
+     <div class="woosc-popup-close">
+     </div>
+     <div class="woosc-search-input">
+      <label for="woosc_search_input">
+      </label>
+      <input id="woosc_search_input" placeholder="Type any keyword to search..." type="search"/>
+     </div>
+     <div class="woosc-search-result">
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="woosc-popup woosc-settings">
+  <div class="woosc-popup-inner">
+   <div class="woosc-popup-content">
+    <div class="woosc-popup-content-inner">
+     <div class="woosc-popup-close">
+     </div>
+     <ul class="woosc-settings-tools">
+      <li>
+       <label>
+        <input class="woosc-settings-tool" id="woosc_hide_similarities" type="checkbox" value="hide_similarities"/>
+        Hide similarities
+       </label>
+      </li>
+      <li>
+       <label>
+        <input class="woosc-settings-tool" id="woosc_highlight_differences" type="checkbox" value="highlight_differences"/>
+        Highlight differences
+       </label>
+      </li>
+     </ul>
+     Select the fields to be shown. Others will be hidden. Drag and drop to rearrange the order.
+     <ul class="woosc-settings-fields ui-sortable">
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="f8w9"/>
+       <span class="move ui-sortable-handle">
+        Image
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="zgnz"/>
+       <span class="move ui-sortable-handle">
+        SKU
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="l34l"/>
+       <span class="move ui-sortable-handle">
+        Rating
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="54tg"/>
+       <span class="move ui-sortable-handle">
+        Price
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="zozu"/>
+       <span class="move ui-sortable-handle">
+        Stock
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="4qdq"/>
+       <span class="move ui-sortable-handle">
+        Weight
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="w7d4"/>
+       <span class="move ui-sortable-handle">
+        Dimensions
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="0jrm"/>
+       <span class="move ui-sortable-handle">
+        Additional information
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="jk26"/>
+       <span class="move ui-sortable-handle">
+        Description
+       </span>
+      </li>
+      <li class="woosc-settings-field-li">
+       <input checked="" class="woosc-settings-field" type="checkbox" value="dav9"/>
+       <span class="move ui-sortable-handle">
+        Add to cart
+       </span>
+      </li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="woosc-popup woosc-share">
+  <div class="woosc-popup-inner">
+   <div class="woosc-popup-content">
+    <div class="woosc-popup-content-inner">
+     <div class="woosc-popup-close">
+     </div>
+     <div class="woosc-share-content">
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="woosc-area woosc-bar-bottom woosc-bar-left woosc-bar-hide-closed-no woosc-bar-click-outside-yes woosc-hide-checkout woosc-hide-empty" data-bg-color="#292a30" data-btn-color="#00a0d2" data-count="0" id="woosc-area">
+  <div class="woosc-inner">
+   <div class="woosc-table" style="background-color: rgb(41, 42, 48);">
+    <div class="woosc-table-inner">
+     <a aria-label="Close" class="woosc-table-close hint--left" href="#" id="woosc-table-close">
+      <span class="woosc-table-close-icon">
+      </span>
+     </a>
+     <div class="woosc-table-items">
+     </div>
+    </div>
+   </div>
+   <div class="woosc-bar woosc-bar-bubble" data-count="0" style="background-color: rgb(41, 42, 48);">
+    <a aria-label="Print" class="woosc-bar-print hint--top" href="#">
+    </a>
+    <a aria-label="Share" class="woosc-bar-share hint--top" href="#">
+    </a>
+    <a aria-label="Add product" class="woosc-bar-search hint--top" href="#">
+    </a>
+    <div class="woosc-bar-items ui-sortable woosc-bar-items-loaded" style="">
+    </div>
+    <div aria-label="Remove all" class="woosc-bar-remove hint--top" role="button">
+    </div>
+    <div class="woosc-bar-btn woosc-bar-btn-text" style="background-color: rgb(0, 160, 210);">
+     <div class="woosc-bar-btn-icon-wrapper">
+      <div class="woosc-bar-btn-icon-inner">
+       <span>
+       </span>
+       <span>
+       </span>
+       <span>
+       </span>
+      </div>
+     </div>
+     Compare
+    </div>
+   </div>
+   <div class="woosc-sidebar woosc-sidebar-position-left">
+    <div class="woosc-sidebar-top">
+     <span class="woosc-sidebar-heading">
+      Compare
+     </span>
+     <span class="woosc-sidebar-count">
+      (0)
+     </span>
+     <span aria-label="Close" class="woosc-sidebar-close hint--left" role="button">
+      &times;
+     </span>
+    </div>
+    <div class="woosc-sidebar-items">
+    </div>
+    <div class="woosc-sidebar-bot">
+     <span class="woosc-sidebar-btn" style="background-color: rgb(0, 160, 210);">
+      Let's Compare!
+     </span>
+     <span class="woosc-sidebar-continue">
+      <span>
+       Continue shopping
+      </span>
+     </span>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="woosw-popup woosw-popup-center" id="woosw_wishlist">
+ </div>
+ <div class="scroll-to-top rounded-full fixed z-10 md:block hidden cursor-pointer bottom-5 right-5 p-3 scale-0 opacity-0 pointer-events-none">
+  <span class="text-[length:var(--rbb-scroll-top-icon-size)] text-[color:var(--rbb-scroll-top-icon-color)] rbb-icon-direction-51">
+  </span>
+  <svg class="progress-circle svg-content" height="100%" viewbox="-1 -1 102 102" width="100%">
+   <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" style="transition: stroke-dashoffset 10ms linear; stroke-dasharray: 307.919, 307.919; stroke-dashoffset: 307.919;">
+   </path>
+  </svg>
+ </div>
+ <div class="rbb-promotion-popup rbb-modal hidden backdrop newsletter" data-modal='{
+"delay" : 1000,
+"repeat" : 10,
+"dont_show_again_expired" : 1440}' data-modal-animation="slideInOutTop" id="rbb-promotion-popup">
+  <div class="rbb-promotion-popup-inner flex rounded-[10px] overflow-hidden">
+   <div class="image w-[47.8%] hidden md:block">
+    <img alt="Image Newsletter" class="rounded-l-[10px]" decoding="sync" fetchpriority="high" height="520px" loading="eager" src="{% static 'images/shop/newsletter-popup.jpg' %}" width="440px"/>
+   </div>
+   <div class="popup-content md:w-[52.2%] w-full lg:px-[45px] lg:pt-32 lg:pb-5 md:px-10 md:pt-10 p-6 text-center relative bg-brand-card z-10 rounded-r-[10px]">
+    <h2 class="sub-title text-lg font-normal pb-[13px] text-[color:var(--rbb-general-primary-color)]">
+     Sign up Newsletter
+    </h2>
+    <h2 class="title text-[24px] font-extrabold uppercase pb-4">
+     GET 10% DISCOUNT
+    </h2>
+    <div class="desc">
+     Sign up for newsletter to receive special offers and exclusive news about products
+    </div>
+    <div class="newsletter-form pt-8 relative">
+     <div class="wpcf7 js" data-wpcf7-id="7015" dir="ltr" id="wpcf7-f7015-o2" lang="en-US">
+      <div class="screen-reader-response">
+       <p aria-atomic="true" aria-live="polite" role="status">
+       </p>
+       <ul>
+       </ul>
+      </div>
+      <form action="#" aria-label="Contact form" class="wpcf7-form init" data-status="init" method="post" novalidate="novalidate">
+       <fieldset class="hidden-fields-container">
+        <input name="_wpcf7" type="hidden" value="7015"/>
+        <input name="_wpcf7_version" type="hidden" value="6.1.5"/>
+        <input name="_wpcf7_locale" type="hidden" value="en_US"/>
+        <input name="_wpcf7_unit_tag" type="hidden" value="wpcf7-f7015-o2"/>
+        <input name="_wpcf7_container_post" type="hidden" value="0"/>
+        <input name="_wpcf7_posted_data_hash" type="hidden" value=""/>
+       </fieldset>
+       <div class="newsletter-homepage">
+        <p>
+         <span class="wpcf7-form-control-wrap" data-name="your-email">
+          <input aria-invalid="false" class="wpcf7-form-control wpcf7-email wpcf7-text wpcf7-validates-as-email" maxlength="400" name="your-email" placeholder="Enter Your Email" size="40" type="email" value=""/>
+         </span>
+         <input class="wpcf7-form-control wpcf7-submit has-spinner button" type="submit" value="Subscribe"/>
+         <span class="wpcf7-spinner">
+         </span>
+        </p>
+       </div>
+       <div aria-hidden="true" class="wpcf7-response-output">
+       </div>
+      </form>
+     </div>
+    </div>
+    <div class="md:absolute md:bottom-5 md:right-1/2 md:translate-x-2/4 rtl:-translate-x-1/2 md:pt-0 pt-8 text-[11px]">
+     <input class="cursor-pointer" id="rbb_dont_show_again" name="rbb_dont_show_again" type="checkbox"/>
+     <label for="rbb_dont_show_again">
+      Don't show this popup again
+     </label>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="fixed z-[999] bottom-0 left-0 bg-[color:var(--rbb-mobile-navigation-bg-color)] [&amp;&gt;*]:!text-[var(--rbb-mobile-navigation-text-color)] w-full md:hidden text-[0.625rem]" id="rbb-mobile-navigation">
+  <div class="grid py-0.5 grid-cols-4 gap-0 text-center text-[#9b9b9b] shadow-[0_-8px_29px_0_rgba(0,0,0,0.1)] [&amp;&gt;*:not(:last-child)]:border-r [&amp;&gt;*:not(:last-child)]:border-[#eaeaea]">
+   <div class="col-span-1 px-0 pt-2 pb-[5px]">
+    <a class="inline-block leading-5 !text-[var(--rbb-mobile-navigation-text-color)] hover:!text-[var(--rbb-menu-link-hover-color)]" href="#">
+     <i class="rbb-icon-home-filled-2 text-[1.1rem]">
+     </i>
+    </a>
+    <span class="block leading-[14px]">
+     Home
+    </span>
+   </div>
+   <div class="col-span-1 px-0 pt-2 pb-[5px]">
+    <a class="inline-block leading-5 !text-[var(--rbb-mobile-navigation-text-color)] hover:!text-[var(--rbb-menu-link-hover-color)]" href="#">
+     <i class="rbb-icon-menu-13 text-[1.1rem]">
+     </i>
+    </a>
+    <span class="block leading-[14px]">
+     Shopping
+    </span>
+   </div>
+   <div class="col-span-1 relative px-0 pt-2 pb-[5px]">
+    <a class="inline-block leading-5 !text-[var(--rbb-mobile-navigation-text-color)] hover:!text-[var(--rbb-menu-link-hover-color)]" href="#">
+     <i class="rbb-icon-wishlist-8 text-[1.1rem]">
+     </i>
+    </a>
+    <span class="block leading-[14px]">
+     Wishlist
+    </span>
+   </div>
+   <div class="col-span-1 px-0 pt-2 pb-[5px]" onclick="RisingBambooModal.modal('.account-form-canvas', event)">
+    <span class="account leading-5 cursor-pointer !text-[var(--rbb-mobile-navigation-text-color) hover:!text-[var(--rbb-menu-link-hover-color)] inline-block">
+     <i class="rbb-icon-settings-outline3 text-[1.1rem]">
+     </i>
+    </span>
+    <span class="block leading-[14px]">
+     Account
+    </span>
+   </div>
+  </div>
+ </div>
+ <div class="account-form-canvas rbb-modal invisible fixed inset-0 z-50 backdrop">
+  <div class="canvas-menu md:w-[370px] fixed top-0 -right-[370px] bottom-0 bg-brand-card z-30 shadow-[-10px_0_15px_0_rgba(0,0,0,0.1)]">
+   <div class="top-canvas-logo flex items-center justify-between pb-8 border-[#cdcdcd] border-b">
+    <div class="flex items-center">
+     <a class="inline-block" href="#">
+      <img alt="logo" class="logo w-[var(--rbb-logo-sticky-max-width)]" src="{% static 'images/shop/dark.png' %}"/>
+     </a>
+    </div>
+    <button aria-label="close modal" class="rbb-close-modal w-12 h-12 rounded-full bg-brand-card text-xl flex items-center justify-center cursor-pointer" tabindex="0">
+    </button>
+   </div>
+   <div class="block-account-menu border-[#cdcdcd] border-b pb-7 pt-[23px]">
+    <p class="uppercase font-bold text-[#cdcdcd] text-[12px]">
+     CUSTOMER ACCOUNT
+    </p>
+    <ul class="customer-account-menu customer-menu">
+     <li class="menu-item-10630 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Order Tracking
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10631 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Checkout
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10632 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Cart
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10633 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Wishlist
+       </span>
+      </a>
+     </li>
+    </ul>
+    <div class="rbb-account-canvas-links flex items-start flex-col justify-start">
+     <div class="register-account w-full">
+      <a class="font-semibold flex items-center leading-8 text-sm text-[#ffffff] capitalize" href="#">
+       Register
+      </a>
+     </div>
+     <div class="login w-full">
+      <a class="font-semibold flex items-center leading-8 text-sm text-[#ffffff] capitalize" href="#">
+       Login
+      </a>
+     </div>
+    </div>
+   </div>
+   <div class="block-account-menu block-care-menu pb-7 pt-[23px]">
+    <p class="uppercase font-bold text-[#cdcdcd] text-[12px]">
+     CUSTOMER CARE
+    </p>
+    <ul class="customer-care-menu customer-menu">
+     <li class="menu-item-10636 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        FAQ
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10637 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Terms of Service
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10638 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Privacy Policy
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10640 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        About us
+       </span>
+      </a>
+     </li>
+     <li class="menu-item-10639 level-1">
+      <a class="button-click relative block content-menu" href="#">
+       <span class="menu-item-title">
+        Gift Card
+       </span>
+      </a>
+     </li>
+    </ul>
+   </div>
+  </div>
+ </div>
+ <div class="rbb_results fixed z-[999] opacity-0 invisible inset-x-0" style="top: 179.891px;">
+  <div class="rbb-search-result-wrap mx-auto md:pt-9 pt-6 lg:px-[110px] md:px-10 px-[15px] md:pb-11 bg-brand-card shadow-[6px_5px_11px_0px_rgba(0,0,0,0.1)] 2xl:w-[1470px] md:rounded-lg">
+   <div class="text-[11px] font-bold uppercase">
+    Popular Search:
+   </div>
+   <ul class="rbb-search-popular pt-3 overflow-x-auto md:flex text-gray-100 capitalize text-[0.625rem] leading-[34px]">
+    <li class="h-[34px] float-left inline-block mt-[5px] md:px-6 px-5 md:rounded-[34px] rounded-[2px] mr-[5px] hover:text-white cursor-pointer duration-300 bg-[#eaeaea] hover:bg-[color:var(--rbb-general-primary-color)]">
+     Headphone
+    </li>
+    <li class="h-[34px] float-left inline-block mt-[5px] md:px-6 px-5 md:rounded-[34px] rounded-[2px] mr-[5px] hover:text-white cursor-pointer duration-300 bg-[#eaeaea] hover:bg-[color:var(--rbb-general-primary-color)]">
+     Audio
+    </li>
+    <li class="h-[34px] float-left inline-block mt-[5px] md:px-6 px-5 md:rounded-[34px] rounded-[2px] mr-[5px] hover:text-white cursor-pointer duration-300 bg-[#eaeaea] hover:bg-[color:var(--rbb-general-primary-color)]">
+     Smartphone
+    </li>
+    <li class="h-[34px] float-left inline-block mt-[5px] md:px-6 px-5 md:rounded-[34px] rounded-[2px] mr-[5px] hover:text-white cursor-pointer duration-300 bg-[#eaeaea] hover:bg-[color:var(--rbb-general-primary-color)]">
+     Smartwatch
+    </li>
+   </ul>
+   <div class="rbb-search-result flex-grow relative md:pt-7 py-5">
+    <div class="rbb-spinner absolute invisible inset-2/4 ease-linear h-5 w-10">
+    </div>
+    <div class="rbb-search-result-ajax">
+     <div class="no-result w-full text-xl text-center md:grid-cols-12 md:grid-cols-11 md:grid-cols-10 md:grid-cols-9 md:grid-cols-8 md:grid-cols-7 md:grid-cols-6 md:grid-cols-5 md:grid-cols-4 md:grid-cols-2">
+     </div>
+     <div class="result grid md:grid-cols-5 grid-cols-2 grid-flow-row md:gap-[30px] gap-[15px] overflow-y-auto">
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="button-close-search absolute right-5 top-auto bottom-5 h-10 md:inline-block hidden">
+   <div class="close-search duration-300 bg-[#111111] hover:bg-[color:var(--rbb-general-primary-color)] text-gray-100 hover:text-white relative mx-auto w-10 h-10 rounded-full text-center leading-10 cursor-pointer">
+    ✕
+   </div>
+  </div>
+ </div>
+ <link href="{% static 'images/shop/wc-blocks.css' %}" id="wc-blocks-style-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/custom-frontend.min.css' %}" id="elementor-frontend-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-10661.css' %}" id="elementor-post-10661-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/e-animation-pulse-grow.min.css' %}" id="e-animation-pulse-grow-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/custom-widget-icon-box.min.css' %}" id="widget-icon-box-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/e-animation-wobble-vertical.min.css' %}" id="e-animation-wobble-vertical-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-10681.css' %}" id="elementor-post-10681-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-10689.css' %}" id="elementor-post-10689-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-10699.css' %}" id="elementor-post-10699-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-10706.css' %}" id="elementor-post-10706-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-10713.css' %}" id="elementor-post-10713-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-4170.css' %}" id="elementor-post-4170-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/widget-heading.min.css' %}" id="widget-heading-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/custom-widget-icon-list.min.css' %}" id="widget-icon-list-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/widget-image.min.css' %}" id="widget-image-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-1922.css' %}" id="elementor-post-1922-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/swiper-bundle.min.css' %}" id="swiper-style-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/post-3546.css' %}" id="elementor-post-3546-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/fadeInUp.min.css' %}" id="e-animation-fadeInUp-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/e-animation-pop.min.css' %}" id="e-animation-pop-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/custom-widget-image-box.min.css' %}" id="widget-image-box-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/e-animation-grow.min.css' %}" id="e-animation-grow-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/e-animation-pulse.min.css' %}" id="e-animation-pulse-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/widget-social-icons.min.css' %}" id="widget-social-icons-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/custom-apple-webkit.min.css' %}" id="e-apple-webkit-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/elementor-icons.min.css' %}" id="elementor-icons-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/fontawesome.min.css' %}" id="elementor-icons-shared-0-css" media="all" rel="stylesheet"/>
+ <link href="{% static 'images/shop/brands.min.css' %}" id="elementor-icons-fa-brands-css" media="all" rel="stylesheet"/>
+ <div class="notiny">
+  <div class="notiny-container" style="top: 10px; left: 10px;">
+  </div>
+  <div class="notiny-container" style="bottom: 10px; left: 10px;">
+  </div>
+  <div class="notiny-container" style="top: 10px; right: 10px;">
+  </div>
+  <div class="notiny-container" style="bottom: 10px; right: 10px;">
+  </div>
+  <div class="notiny-container notiny-container-fluid-top" style="top: 0px; left: 0px; right: 0px;">
+  </div>
+  <div class="notiny-container notiny-container-fluid-bottom" style="bottom: 0px; left: 0px; right: 0px;">
+  </div>
+ </div>
+ <span class="elementor-screen-only" id="elementor-device-mode">
+ </span>
+ <div class="widget_shopping_cart_live_region screen-reader-text" role="status">
+ </div>
+</div>
+
+<!-- Lucide Icon Patch -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* Hide the broken pseudo-elements from missing Ecommax fonts */
+[class^="rbb-icon-"]::before, 
+[class*=" rbb-icon-"]::before {
+    content: none !important;
+}
+/* Ensure the injected Lucide SVG inherits color and sizes correctly */
+.lucide {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1em;
+    height: 1em;
+    stroke-width: 2;
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Map Ecommax icon classes to Lucide icon names
+    const iconMap = {
+        'rbb-icon-direction-39': 'chevron-right',
+        'rbb-icon-direction-42': 'chevron-down',
+        'rbb-icon-direction-51': 'chevrons-up-down',
+        'rbb-icon-home-filled-2': 'home',
+        'rbb-icon-menu-13': 'sliders-horizontal',
+        'rbb-icon-quickview-popup-1': 'eye',
+        'rbb-icon-settings-outline2': 'sliders-horizontal',
+        'rbb-icon-settings-outline3': 'sliders-horizontal',
+        'rbb-icon-shopping-cart-3': 'shopping-cart',
+        'rbb-icon-view-grid-1': 'grid-3x3',
+        'rbb-icon-view-grid-2': 'layout-grid',
+        'rbb-icon-view-list-2': 'list',
+        'rbb-icon-wishlist-8': 'heart',
+        'rbb-icon-wishlist-6': 'heart',
+        'rbb-icon-wishlist-1': 'heart',
+        'rbb-icon-compare-1': 'arrow-left-right',
+        'rbb-icon-compare-2': 'arrow-left-right',
+        'rbb-icon-search-1': 'search',
+        'rbb-icon-account-login-1': 'user',
+        'rbb-icon-account-login-2': 'user'
+    };
+
+    // Find all elements with an rbb-icon-* class
+    const iconElements = document.querySelectorAll('[class*="rbb-icon-"]');
+    
+    iconElements.forEach(el => {
+        // Find which rbb-icon class it has
+        const classes = Array.from(el.classList);
+        const rbbClass = classes.find(c => c.startsWith('rbb-icon-'));
+        
+        if (rbbClass && iconMap[rbbClass]) {
+            // Add the data-lucide attribute
+            el.setAttribute('data-lucide', iconMap[rbbClass]);
+            // Optional: remove the rbb class so it doesn't conflict
+            // el.classList.remove(rbbClass); 
+            // We'll keep it for layout but the CSS hides the ::before
+        }
+    });
+
+    // Initialize Lucide icons
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+    
+    // For elements added dynamically via HTMX or AJAX, we can run this again
+    document.body.addEventListener('htmx:afterSwap', function() {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+});
+</script>
+
+
+<style>
+/* Aggressive Hover Fixes */
+.item-product:hover {
+    background-color: transparent !important;
+}
+.item-product:hover .product-content, .product-inner:hover, .product-content:hover, .product-thumbnail:hover {
+    background-color: transparent !important;
+}
+.rbb-load-more, .tag-cloud-link, .filter-all, .all-tag {
+    background-color: #111111 !important;
+    color: #9ca3af !important;
+}
+.rbb-load-more:hover, .tag-cloud-link:hover {
+    background-color: #cf9e46 !important;
+    color: #000000 !important;
+}
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const gridBtns = document.querySelectorAll('.grid_3, .grid_2, .list, .grid_4, .grid_5');
+    const container = document.querySelector('.rbb-woo-products > .items') || document.querySelector('.rbb-woo-products');
+    
+    if (gridBtns.length && container) {
+        gridBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class from all
+                gridBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                this.classList.add('active');
+                
+                // Get type from class
+                if (this.classList.contains('list')) {
+                    container.classList.remove('items-2', 'items-3', 'items-4', 'items-5');
+                    container.classList.add('items-1', 'list-view');
+                } else if (this.classList.contains('grid_2')) {
+                    container.classList.remove('items-1', 'items-3', 'items-4', 'items-5', 'list-view');
+                    container.classList.add('items-2');
+                } else if (this.classList.contains('grid_3')) {
+                    container.classList.remove('items-1', 'items-2', 'items-4', 'items-5', 'list-view');
+                    container.classList.add('items-3');
+                } else if (this.classList.contains('grid_4')) {
+                    container.classList.remove('items-1', 'items-2', 'items-3', 'items-5', 'list-view');
+                    container.classList.add('items-4');
+                } else if (this.classList.contains('grid_5')) {
+                    container.classList.remove('items-1', 'items-2', 'items-3', 'items-4', 'list-view');
+                    container.classList.add('items-5');
+                }
+            });
+        });
+    }
+});
+</script>
+
+{% endblock %}
+
+{% block extra_js %}
+{% verbatim %}
+<script id="tmpl-variation-template" type="text/template">
+ <div class="woocommerce-variation-description">{{{ data.variation.variation_description }}}</div>
+	<div class="woocommerce-variation-price">{{{ data.variation.price_html }}}</div>
+	<div class="woocommerce-variation-availability">{{{ data.variation.availability_html }}}</div>
+</script>
+{% endverbatim %}
+{% verbatim %}
+<script id="tmpl-unavailable-variation-template" type="text/template">
+ <p role="alert">Sorry, this product is unavailable. Please choose a different combination.</p>
+</script>
+{% endverbatim %}
+<script id="jquery-core-js" src="{% static 'images/shop/jquery.min.js.download' %}">
+</script>
+<script id="jquery-migrate-js" src="{% static 'images/shop/jquery-migrate.min.js.download' %}">
+</script>
+<script data-wp-strategy="defer" defer="" id="wc-jquery-blockui-js" src="{% static 'images/shop/jquery.blockUI.min.js.download' %}">
+</script>
+<script id="wc-add-to-cart-js-extra">
+ var wc_add_to_cart_params = {"ajax_url":"/area-51/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_view_cart":"View cart","cart_url":"#","is_cart":"","cart_redirect_after_add":"no"};
+//# sourceURL=wc-add-to-cart-js-extra
+</script>
+<script data-wp-strategy="defer" defer="" id="wc-add-to-cart-js" src="{% static 'images/shop/add-to-cart.min.js.download' %}">
+</script>
+<script data-wp-strategy="defer" id="wc-js-cookie-js" src="{% static 'images/shop/js.cookie.min.js.download' %}">
+</script>
+<script id="woocommerce-js-extra">
+ var woocommerce_params = {"ajax_url":"/area-51/admin-ajax.php","wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_password_show":"Show password","i18n_password_hide":"Hide password"};
+//# sourceURL=woocommerce-js-extra
+</script>
+<script data-wp-strategy="defer" defer="" id="woocommerce-js" src="{% static 'images/shop/woocommerce.min.js.download' %}">
+</script>
+<script id="underscore-js" src="{% static 'images/shop/underscore.min.js.download' %}">
+</script>
+<script id="wp-util-js-extra">
+ var _wpUtilSettings = {"ajax":{"url":"/area-51/admin-ajax.php"}};
+//# sourceURL=wp-util-js-extra
+</script>
+<script id="wp-util-js" src="{% static 'images/shop/wp-util.min.js.download' %}">
+</script>
+<script id="wc-add-to-cart-variation-js-extra">
+ var wc_add_to_cart_variation_params = {"wc_ajax_url":"/?wc-ajax=%%endpoint%%","i18n_no_matching_variations_text":"Sorry, no products matched your selection. Please choose a different combination.","i18n_make_a_selection_text":"Please select some product options before adding this product to your cart.","i18n_unavailable_text":"Sorry, this product is unavailable. Please choose a different combination.","i18n_reset_alert_text":"Your selection has been reset. Please select some product options before adding this product to your cart."};
+//# sourceURL=wc-add-to-cart-variation-js-extra
+</script>
+<script data-wp-strategy="defer" defer="" id="wc-add-to-cart-variation-js" src="{% static 'images/shop/add-to-cart-variation.min.js.download' %}">
+</script>
+<script type="speculationrules">
+ {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/area-51/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/ecommax/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script>
+ const lazyloadRunObserver = () => {
+					const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+					const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+						entries.forEach( ( entry ) => {
+							if ( entry.isIntersecting ) {
+								let lazyloadBackground = entry.target;
+								if( lazyloadBackground ) {
+									lazyloadBackground.classList.add( 'e-lazyloaded' );
+								}
+								lazyloadBackgroundObserver.unobserve( entry.target );
+							}
+						});
+					}, { rootMargin: '200px 0px 200px 0px' } );
+					lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+						lazyloadBackgroundObserver.observe( lazyloadBackground );
+					} );
+				};
+				const events = [
+					'DOMContentLoaded',
+					'elementor/lazyload/observe',
+				];
+				events.forEach( ( event ) => {
+					document.addEventListener( event, lazyloadRunObserver );
+				} );
+</script>
+<script>
+ (function () {
+			var c = document.body.className;
+			c = c.replace(/woocommerce-no-js/, 'woocommerce-js');
+			document.body.className = c;
+		})();
+</script>
+<script id="wp-hooks-js" src="{% static 'images/shop/hooks.min.js.download' %}">
+</script>
+<script id="wp-i18n-js" src="{% static 'images/shop/i18n.min.js.download' %}">
+</script>
+<script id="wp-i18n-js-after">
+ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="swv-js" src="{% static 'images/shop/index.js.download' %}">
+</script>
+<script id="contact-form-7-js-before">
+ var wpcf7 = {
+    "api": {
+        "root": "https:\/\/ecommax.risingbamboo.com\/wp-json\/",
+        "namespace": "contact-form-7\/v1"
+    },
+    "cached": 1
+};
+//# sourceURL=contact-form-7-js-before
+</script>
+<script id="contact-form-7-js" src="{% static 'images/shop/index(1).js.download' %}">
+</script>
+<script id="rbb-woocommerce-filters-js" src="{% static 'images/shop/woocommerce-filters.js.download' %}">
+</script>
+<script id="rbb-core-frontend-js-js-extra">
+ var rbb_vars = {"ajax_url":"#","nonce":"7fa79f8bfc","rtl":"false"};
+//# sourceURL=rbb-core-frontend-js-js-extra
+</script>
+<script id="rbb-core-frontend-js-js" src="{% static 'images/shop/rising-bamboo-core.js.download' %}">
+</script>
+<script id="rbb-countdown-js" src="{% static 'images/shop/countdown.js.download' %}">
+</script>
+<script id="rbb-modal-js" src="{% static 'images/shop/modal.js.download' %}">
+</script>
+<script id="rbb-pace-js" src="{% static 'images/shop/pace.min.js.download' %}">
+</script>
+<script id="rbb-swatches-js" src="{% static 'images/shop/swatches.js.download' %}">
+</script>
+<script id="print-js" src="{% static 'images/shop/jQuery.print.js.download' %}">
+</script>
+<script id="table-head-fixer-js" src="{% static 'images/shop/table-head-fixer.js.download' %}">
+</script>
+<script id="jquery-ui-core-js" src="{% static 'images/shop/core.min.js.download' %}">
+</script>
+<script id="jquery-ui-mouse-js" src="{% static 'images/shop/mouse.min.js.download' %}">
+</script>
+<script id="jquery-ui-sortable-js" src="{% static 'images/shop/sortable.min.js.download' %}">
+</script>
+<script id="woosc-frontend-js-extra">
+ var woosc_vars = {"wc_ajax_url":"/?wc-ajax=%%endpoint%%","nonce":"2f752b31f8","hash":"ee1e","user_id":"0cdb64fab32a05bd393b20c8c351de9f","page_url":"#","open_button":"","hide_empty_row":"yes","reload_count":"no","variations":"yes","open_button_action":"open_popup","menu_action":"open_sidebar","button_action":"show_table","sidebar_position":"left","message_position":"right-top","message_added":"{name} has been added to Compare list.","message_removed":"{name} has been removed from the Compare list.","message_exists":"{name} is already in the Compare list.","open_bar":"yes","bar_filter":"no","bar_bubble":"yes","adding":"prepend","click_again":"yes","hide_empty":"yes","click_outside":"yes","hide_closed":"no","freeze_column":"yes","freeze_row":"yes","scrollbar":"no","limit":"100","remove_all":"Do you want to remove all products from the compare?","limit_notice":"You can add a maximum of {limit} products to the comparison table.","copied_text":"Share link %s was copied to clipboard!","button_text":"Compare","button_text_added":"Compare","button_normal_icon":"woosc-icon-19","button_added_icon":"woosc-icon-8","quick_table_fixed":"{\"pc\":2,\"ta\":1,\"mo\":0}"};
+//# sourceURL=woosc-frontend-js-extra
+</script>
+<script id="woosc-frontend-js" src="{% static 'images/shop/frontend.js.download' %}">
+</script>
+<script id="perfect-scrollbar-js" src="{% static 'images/shop/perfect-scrollbar.jquery.min.js.download' %}">
+</script>
+<script id="notiny-js" src="{% static 'images/shop/notiny.js.download' %}">
+</script>
+<script id="woosw-frontend-js-extra">
+ var woosw_vars = {"wc_ajax_url":"/?wc-ajax=%%endpoint%%","nonce":"a82a5e3b27","added_to_cart":"no","auto_remove":"yes","page_myaccount":"yes","menu_action":"open_page","reload_count":"no","perfect_scrollbar":"yes","wishlist_url":"#","button_action":"message","message_position":"right-bottom","button_action_added":"popup","empty_confirm":"This action cannot be undone. Are you sure?","delete_confirm":"This action cannot be undone. Are you sure?","copied_text":"Copied the wishlist link:","menu_text":"Wishlist","button_text":"Add to wishlist","button_text_added":"Browse wishlist","button_normal_icon":"woosw-icon-8","button_added_icon":"woosw-icon-8","button_loading_icon":"woosw-icon-4","popup_search":"no","search_placeholder":"Search by name or note..."};
+//# sourceURL=woosw-frontend-js-extra
+</script>
+<script id="woosw-frontend-js" src="{% static 'images/shop/frontend(1).js.download' %}">
+</script>
+<script id="slick-carousel-js" src="{% static 'images/shop/slick.js.download' %}">
+</script>
+<script id="rising-bamboo-main-js-js-before">
+ window.rbb_config = {"header_sticky":{"enable":true,"behaviour":"both","height":60},"mobile_navigation":{"behaviour":"both"}}
+//# sourceURL=rising-bamboo-main-js-js-before
+</script>
+<script id="rising-bamboo-main-js-js" src="{% static 'images/shop/main.js.download' %}">
+</script>
+<script id="rising-bamboo-woocommerce-js-js" src="{% static 'images/shop/woocommerce.js.download' %}">
+</script>
+<script id="rising-bamboo-jquery-zoom-js" src="{% static 'images/shop/jquery.zoom.min.js.download' %}">
+</script>
+<script id="rbb-quick-view-product-js" src="{% static 'images/shop/quick-view.js.download' %}">
+</script>
+<script id="rbb-ajax-load-link-js" src="{% static 'images/shop/ajax-load-link.js.download' %}">
+</script>
+<script id="sourcebuster-js-js" src="{% static 'images/shop/sourcebuster.min.js.download' %}">
+</script>
+<script id="wc-order-attribution-js-extra">
+ var wc_order_attribution = {"params":{"lifetime":1.0e-5,"session":30,"base64":false,"ajaxurl":"#","prefix":"wc_order_attribution_","allowTracking":true},"fields":{"source_type":"current.typ","referrer":"current_add.rf","utm_campaign":"current.cmp","utm_source":"current.src","utm_medium":"current.mdm","utm_content":"current.cnt","utm_id":"current.id","utm_term":"current.trm","utm_source_platform":"current.plt","utm_creative_format":"current.fmt","utm_marketing_tactic":"current.tct","session_entry":"current_add.ep","session_start_time":"current_add.fd","session_pages":"session.pgs","session_count":"udata.vst","user_agent":"udata.uag"}};
+//# sourceURL=wc-order-attribution-js-extra
+</script>
+<script id="wc-order-attribution-js" src="{% static 'images/shop/order-attribution.min.js.download' %}">
+</script>
+<script id="elementor-webpack-runtime-js" src="{% static 'images/shop/webpack.runtime.min.js.download' %}">
+</script>
+<script id="elementor-frontend-modules-js" src="{% static 'images/shop/frontend-modules.min.js.download' %}">
+</script>
+<script id="elementor-frontend-js-before">
+ var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Share on Facebook","shareOnTwitter":"Share on Twitter","pinIt":"Pin it","download":"Download","downloadImage":"Download image","fullscreen":"Fullscreen","zoom":"Zoom","share":"Share","playVideo":"Play Video","previous":"Previous","next":"Next","close":"Close","a11yCarouselPrevSlideMessage":"Previous slide","a11yCarouselNextSlideMessage":"Next slide","a11yCarouselFirstSlideMessage":"This is the first slide","a11yCarouselLastSlideMessage":"This is the last slide","a11yCarouselPaginationBulletMessage":"Go to slide"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1026,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"Mobile Landscape","value":880,"default_value":880,"direction":"max","is_enabled":true},"tablet":{"label":"Tablet Portrait","value":1025,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tablet Landscape","value":1200,"default_value":1200,"direction":"max","is_enabled":true},"laptop":{"label":"Laptop","value":1366,"default_value":1366,"direction":"max","is_enabled":true},"widescreen":{"label":"Widescreen","value":2400,"default_value":2400,"direction":"min","is_enabled":true}},"hasCustomBreakpoints":true},"version":"4.0.1","is_static":false,"experimentalFeatures":{"additional_custom_breakpoints":true,"landing-pages":true,"global_classes_should_enforce_capabilities":true,"e_variables":true,"e_opt_in_v4_page":true,"e_components":true,"e_interactions":true,"e_widget_creation":true,"import-export-customization":true},"urls":{"assets":"https:\/\/ecommax.risingbamboo.com\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/ecommax.risingbamboo.com\/area-51\/admin-ajax.php","uploadUrl":"https:\/\/ecommax.risingbamboo.com\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"e4e1fb78db","atomicFormsSendForm":"f531f3cf64"},"swiperClass":"swiper","settings":{"editorPreferences":[]},"kit":{"global_image_lightbox":0,"active_breakpoints":["viewport_mobile","viewport_mobile_extra","viewport_tablet","viewport_tablet_extra","viewport_laptop","viewport_widescreen"],"viewport_laptop":1366,"viewport_tablet":1025,"lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":0,"title":"Shop &#8211; Ecommax","excerpt":"<p>This is where you can browse products in this store.<\/p>\n"}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="{% static 'images/shop/frontend.min.js.download' %}">
+</script>
+<script id="rbb-select-ajax-js" src="{% static 'images/shop/select-ajax.js.download' %}">
+</script>
+<script id="rbb-woo-products-slick-js" src="{% static 'images/shop/products-slick.js.download' %}">
+</script>
+<script id="swiper-js-js" src="{% static 'images/shop/swiper-bundle.min.js.download' %}">
+</script>
+<script id="rbb-woo-products-swiper-js" src="{% static 'images/shop/products-swiper.js.download' %}">
+</script>
+<script id="rbb-widget-price-filter-slider-js" src="{% static 'images/shop/slider.js.download' %}">
+</script>
+<script crossorigin="anonymous" data-cf-beacon='{"version":"2024.11.0","token":"73985cd0a0934510a940dc598cb714dd","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' defer="" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" src="{% static 'images/shop/v833ccba57c9e4d2798f2e76cebdd09a11778172276447' %}">
+</script>
+
+<!-- Lucide Icon Patch -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* Hide the broken pseudo-elements from missing Ecommax fonts */
+[class^="rbb-icon-"]::before, 
+[class*=" rbb-icon-"]::before {
+    content: none !important;
+}
+/* Ensure the injected Lucide SVG inherits color and sizes correctly */
+.lucide {
+    display: inline-block;
+    vertical-align: middle;
+    width: 1em;
+    height: 1em;
+    stroke-width: 2;
+}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    // Map Ecommax icon classes to Lucide icon names
+    const iconMap = {
+        'rbb-icon-direction-39': 'chevron-right',
+        'rbb-icon-direction-42': 'chevron-down',
+        'rbb-icon-direction-51': 'chevrons-up-down',
+        'rbb-icon-home-filled-2': 'home',
+        'rbb-icon-menu-13': 'sliders-horizontal',
+        'rbb-icon-quickview-popup-1': 'eye',
+        'rbb-icon-settings-outline2': 'sliders-horizontal',
+        'rbb-icon-settings-outline3': 'sliders-horizontal',
+        'rbb-icon-shopping-cart-3': 'shopping-cart',
+        'rbb-icon-view-grid-1': 'grid-3x3',
+        'rbb-icon-view-grid-2': 'layout-grid',
+        'rbb-icon-view-list-2': 'list',
+        'rbb-icon-wishlist-8': 'heart',
+        'rbb-icon-wishlist-6': 'heart',
+        'rbb-icon-wishlist-1': 'heart',
+        'rbb-icon-compare-1': 'arrow-left-right',
+        'rbb-icon-compare-2': 'arrow-left-right',
+        'rbb-icon-search-1': 'search',
+        'rbb-icon-account-login-1': 'user',
+        'rbb-icon-account-login-2': 'user'
+    };
+
+    // Find all elements with an rbb-icon-* class
+    const iconElements = document.querySelectorAll('[class*="rbb-icon-"]');
+    
+    iconElements.forEach(el => {
+        // Find which rbb-icon class it has
+        const classes = Array.from(el.classList);
+        const rbbClass = classes.find(c => c.startsWith('rbb-icon-'));
+        
+        if (rbbClass && iconMap[rbbClass]) {
+            // Add the data-lucide attribute
+            el.setAttribute('data-lucide', iconMap[rbbClass]);
+            // Optional: remove the rbb class so it doesn't conflict
+            // el.classList.remove(rbbClass); 
+            // We'll keep it for layout but the CSS hides the ::before
+        }
+    });
+
+    // Initialize Lucide icons
+    if (window.lucide) {
+        window.lucide.createIcons();
+    }
+    
+    // For elements added dynamically via HTMX or AJAX, we can run this again
+    document.body.addEventListener('htmx:afterSwap', function() {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+});
+</script>
+
+
+<style>
+/* Aggressive Hover Fixes */
+.item-product:hover {
+    background-color: transparent !important;
+}
+.item-product:hover .product-content, .product-inner:hover, .product-content:hover, .product-thumbnail:hover {
+    background-color: transparent !important;
+}
+.rbb-load-more, .tag-cloud-link, .filter-all, .all-tag {
+    background-color: #111111 !important;
+    color: #9ca3af !important;
+}
+.rbb-load-more:hover, .tag-cloud-link:hover {
+    background-color: #cf9e46 !important;
+    color: #000000 !important;
+}
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const gridBtns = document.querySelectorAll('.grid_3, .grid_2, .list, .grid_4, .grid_5');
+    const container = document.querySelector('.rbb-woo-products > .items') || document.querySelector('.rbb-woo-products');
+    
+    if (gridBtns.length && container) {
+        gridBtns.forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Remove active class from all
+                gridBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                this.classList.add('active');
+                
+                // Get type from class
+                if (this.classList.contains('list')) {
+                    container.classList.remove('items-2', 'items-3', 'items-4', 'items-5');
+                    container.classList.add('items-1', 'list-view');
+                } else if (this.classList.contains('grid_2')) {
+                    container.classList.remove('items-1', 'items-3', 'items-4', 'items-5', 'list-view');
+                    container.classList.add('items-2');
+                } else if (this.classList.contains('grid_3')) {
+                    container.classList.remove('items-1', 'items-2', 'items-4', 'items-5', 'list-view');
+                    container.classList.add('items-3');
+                } else if (this.classList.contains('grid_4')) {
+                    container.classList.remove('items-1', 'items-2', 'items-3', 'items-5', 'list-view');
+                    container.classList.add('items-4');
+                } else if (this.classList.contains('grid_5')) {
+                    container.classList.remove('items-1', 'items-2', 'items-3', 'items-4', 'list-view');
+                    container.classList.add('items-5');
+                }
+            });
+        });
+    }
+});
+</script>
+
+{% endblock %}

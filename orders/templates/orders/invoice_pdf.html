@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoice - {{ order.order_number }}</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 40px;
+        }
+        .invoice-header {
+            border-bottom: 2px solid #D0AC62;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .invoice-header h1 {
+            color: #111;
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+        .invoice-meta {
+            width: 100%;
+            margin-bottom: 35px;
+        }
+        .invoice-meta td {
+            vertical-align: top;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        .invoice-items {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 35px;
+        }
+        .invoice-items th {
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            padding: 12px;
+            text-align: left;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .invoice-items td {
+            padding: 12px;
+            border-bottom: 1px solid #f1f1f1;
+            font-size: 13px;
+        }
+        .invoice-totals {
+            width: 100%;
+            margin-top: 20px;
+        }
+        .invoice-totals td {
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+        .invoice-totals .label {
+            text-align: right;
+            color: #777;
+        }
+        .invoice-totals .value {
+            text-align: right;
+            font-weight: bold;
+            width: 120px;
+        }
+        .invoice-totals .grand-total {
+            font-size: 18px;
+            color: #D0AC62;
+            border-top: 2px solid #D0AC62;
+            padding-top: 12px;
+        }
+        .footer {
+            margin-top: 50px;
+            font-size: 11px;
+            color: #888;
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-header">
+        <table style="width: 100%;">
+            <tr>
+                <td>
+                    <img src="/static/images/Brainbox-logo-gold.png" alt="Brainbox Gadgets" style="height: 40px; width: auto; object-fit: contain; display: block; margin-bottom: 6px;">
+                    <p style="margin: 4px 0 0 0; font-size: 11px; color: #777; letter-spacing: 2px; text-transform: uppercase;">Enterprise Hardware &amp; Forensic Recovery</p>
+                </td>
+                <td style="text-align: right; vertical-align: bottom;">
+                    <h2 style="margin: 0; color: #D0AC62; font-size: 20px;">INVOICE</h2>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <table class="invoice-meta">
+        <tr>
+            <td style="width: 50%;">
+                <strong>Billed To:</strong><br>
+                {{ order.customer_email }}<br>
+                {{ order.customer_phone }}<br>
+                {% if order.delivery_method == 'HOME' %}
+                Home Delivery Address
+                {% else %}
+                Pickup Station Selection
+                {% endif %}
+            </td>
+            <td style="text-align: right; width: 50%;">
+                <strong>Invoice Number:</strong> #{{ order.order_number|slice:":12" }}<br>
+                <strong>Date:</strong> {{ date }}<br>
+                <strong>Status:</strong> {{ order.get_status_display }}<br>
+                <strong>Payment Method:</strong> Bank Transfer
+            </td>
+        </tr>
+    </table>
+
+    <table class="invoice-items">
+        <thead>
+            <tr>
+                <th>Product Description</th>
+                <th style="text-align: right; width: 100px;">Price</th>
+                <th style="text-align: center; width: 80px;">Qty</th>
+                <th style="text-align: right; width: 120px;">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.product_name }}</td>
+                <td style="text-align: right;">₦{{ item.price|floatformat:"2" }}</td>
+                <td style="text-align: center;">{{ item.quantity }}</td>
+                <td style="text-align: right; font-weight: bold;">₦{{ item.price|floatformat:"2" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <table class="invoice-totals">
+        <tr>
+            <td class="label">Subtotal</td>
+            <td class="value">₦{{ subtotal|floatformat:"2" }}</td>
+        </tr>
+        <tr>
+            <td class="label">Discount</td>
+            <td class="value" style="color: #22c55e;">-₦{{ order.discount_applied|floatformat:"2" }}</td>
+        </tr>
+        <tr>
+            <td class="label">Shipping Fee</td>
+            <td class="value">₦{{ order.shipping_fee|floatformat:"2" }}</td>
+        </tr>
+        <tr>
+            <td class="label grand-total">Grand Total</td>
+            <td class="value grand-total">₦{{ order.total_amount|floatformat:"2" }}</td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        Thank you for purchasing with Brainbox Gadgets LTD. For help or inquiries, contact us on WhatsApp (+234 813 292 0593).
+    </div>
+
+</body>
+</html>

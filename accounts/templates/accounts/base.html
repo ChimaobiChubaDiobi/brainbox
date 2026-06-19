@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="min-h-screen bg-neutral-900/50 py-8 sm:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar (Desktop) -->
+            <div class="hidden lg:block lg:w-80 flex-shrink-0">
+                <div class="sticky top-24">
+                    {% include 'accounts/sidebar.html' %}
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="flex-1 min-w-0">
+                <div class="bg-brand-card rounded-3xl shadow-elegant border border-white/10 overflow-hidden min-h-[600px] animate-fade-in">
+                    {% block account_content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Sidebar Drawer (Managed by JS) -->
+<div id="account-mobile-overlay" class="fixed inset-0 bg-dark-900/60 backdrop-blur-sm z-[100] hidden opacity-0 transition-all duration-300 pointer-events-none"></div>
+<div id="account-mobile-drawer" class="fixed inset-y-0 left-0 w-[280px] bg-brand-card z-[110] transform -translate-x-full transition-transform duration-300 ease-in-out lg:hidden overflow-y-auto">
+    {% include 'accounts/sidebar.html' %}
+</div>
+
+{% block modal_content %}{% endblock %}
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function toggleAccountSidebar() {
+        const drawer = document.getElementById('account-mobile-drawer');
+        const overlay = document.getElementById('account-mobile-overlay');
+        
+        if (!drawer || !overlay) return;
+
+        const isOpen = !drawer.classList.contains('-translate-x-full');
+        
+        if (isOpen) {
+            drawer.classList.add('-translate-x-full');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            overlay.classList.remove('opacity-100');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        } else {
+            overlay.classList.remove('hidden');
+            // Trigger reflow
+            overlay.offsetHeight;
+            drawer.classList.remove('-translate-x-full');
+            overlay.classList.remove('opacity-0', 'pointer-events-none');
+            overlay.classList.add('opacity-100');
+            document.body.style.overflow = 'hidden';
+        }
+    }
+
+    // Close on overlay click
+    document.getElementById('account-mobile-overlay')?.addEventListener('click', toggleAccountSidebar);
+    
+    // Initialize icons for the drawer
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    });
+</script>
+{% block account_js %}{% endblock %}
+{% endblock %}

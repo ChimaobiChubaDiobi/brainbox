@@ -1,0 +1,75 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Recently Viewed - J.G.C Emporium{% endblock %}
+
+{% block account_content %}
+<!-- Header -->
+<div class="p-6 sm:p-8 border-b border-white/10 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+        <button class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-neutral-800 text-gray-400 hover:bg-neutral-700 transition-colors" onclick="toggleAccountSidebar()">
+            <i class="fa-solid fa-bars  "></i>
+        </button>
+        <div>
+            <h1 class="text-2xl font-bold text-white font-display">Recently Viewed</h1>
+            <p class="text-sm text-gray-500">Pick up where you left off</p>
+        </div>
+    </div>
+</div>
+
+<div class="p-6 sm:p-8">
+    {% if products %}
+    <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+        {% for product in products %}
+        <div class="group bg-brand-card rounded-3xl border border-white/10 overflow-hidden hover:shadow-elegant transition-all duration-300 flex flex-col">
+            <!-- Product Image -->
+            <a href="{% url 'product_detail' product.slug %}" class="block relative aspect-square bg-neutral-900 overflow-hidden p-4">
+                {% if product.images.first %}
+                <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                {% else %}
+                <img src="{% static 'images/no-image.png' %}" alt="{{ product.name }}" class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500">
+                {% endif %}
+                
+                {% if product.discount_percentage > 0 %}
+                <div class="absolute top-3 left-3 bg-brand-gold text-white text-[10px] font-black px-2 py-1 rounded-lg shadow-lg shadow-brand-gold/20">
+                    -{{ product.discount_percentage }}%
+                </div>
+                {% endif %}
+            </a>
+
+            <!-- Product Info -->
+            <div class="p-4 flex flex-col flex-1">
+                <a href="{% url 'product_detail' product.slug %}" class="text-sm font-bold text-white hover:text-brand-gold transition-colors line-clamp-2 mb-2 leading-snug">
+                    {{ product.name }}
+                </a>
+                <div class="mt-auto">
+                    <div class="flex items-baseline gap-2 mb-3">
+                        <span class="text-base font-black text-white">₦{{ product.price|floatformat:0|intcomma }}</span>
+                        {% if product.compare_price %}
+                        <span class="text-xs font-medium text-gray-400 line-through">₦{{ product.compare_price|floatformat:0|intcomma }}</span>
+                        {% endif %}
+                    </div>
+                    <a href="{% url 'product_detail' product.slug %}" class="w-full py-2.5 bg-neutral-900 text-white font-bold text-xs rounded-xl hover:bg-brand-gold hover:text-white transition-all flex items-center justify-center gap-2">
+                        View Product
+                        <i class="fa-solid fa-chevron-right  "></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-24 px-8">
+        <div class="w-20 h-20 rounded-full bg-neutral-900 flex items-center justify-center mx-auto mb-6">
+            <i class="fa-solid fa-clock-rotate-left   text-gray-200"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2 font-display">No history found</h3>
+        <p class="text-gray-500 text-sm max-w-xs mx-auto mb-8">Products you view will appear here so you can easily find them again.</p>
+        <a href="{% url 'core:index' %}" class="inline-flex items-center gap-2 px-8 py-4 bg-brand-gold text-white font-bold rounded-2xl hover:bg-brand-gold-hover transition-all shadow-xl shadow-brand-500/30">
+            Start Browsing
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

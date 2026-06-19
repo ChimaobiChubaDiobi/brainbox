@@ -1,0 +1,12 @@
+<button hx-post="{% url 'store:wishlist_toggle' product.id %}"
+        hx-swap="outerHTML"
+        class="w-10 h-10 rounded-full bg-neutral-950 border border-neutral-850 flex items-center justify-center text-gray-400 hover:text-brand-gold hover:border-brand-gold/30 transition-all group focus:outline-none"
+        title="Toggle Wishlist">
+    <i class="{% if in_wishlist %}fa-solid fa-heart text-red-500{% else %}fa-regular fa-heart{% endif %} text-lg transition-transform group-active:scale-90"></i>
+</button>
+
+<span id="wishlist-badge" hx-swap-oob="true">
+    {% if wishlist_count %}
+    <span class="absolute -top-2 -right-2 bg-brand-gold text-brand-dark text-xs font-bold w-4 h-4 rounded-full flex items-center justify-center">{{ wishlist_count }}</span>
+    {% endif %}
+</span>

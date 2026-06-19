@@ -1,0 +1,126 @@
+{% extends 'accounts/base.html' %}
+{% load static %}
+
+{% block title %}Inbox - J.G.C Emporium{% endblock %}
+
+{% block account_content %}
+<!-- Header -->
+<div class="p-6 sm:p-8 border-b border-white/10 flex items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+        <button class="lg:hidden w-10 h-10 flex items-center justify-center rounded-xl bg-neutral-800 text-gray-400 hover:bg-neutral-700 transition-colors" onclick="toggleAccountSidebar()">
+            <i class="fa-solid fa-bars  "></i>
+        </button>
+        <div>
+            <h1 class="text-2xl font-bold text-white font-display">Notifications</h1>
+            <p class="text-sm text-gray-500">Stay updated with your orders and promotions</p>
+        </div>
+    </div>
+    {% if unread_count %}
+    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand-gold text-white text-[10px] font-bold uppercase tracking-wider shadow-lg shadow-brand-gold/20">
+        {{ unread_count }} Unread
+    </span>
+    {% endif %}
+</div>
+
+<!-- CSRF Token for AJAX requests -->
+{% csrf_token %}
+
+<div class="p-0">
+    {% if notifications %}
+    <div class="divide-y divide-gray-100">
+        {% for notification in notifications %}
+        <a href="{{ notification.link|default:'#' }}" 
+           class="notification-item block p-6 sm:p-8 transition-all hover:bg-neutral-900/50 group relative {% if not notification.is_read %}bg-brand-gold/10/10 unread{% endif %}"
+           data-notification-id="{{ notification.id }}"
+           data-link="{{ notification.link|default:'#' }}">
+            
+            {% if not notification.is_read %}
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-brand-gold"></div>
+            {% endif %}
+
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl flex-shrink-0 flex items-center justify-center transition-transform group-hover:scale-110 {% if notification.notification_type == 'order' %}bg-blue-100 text-blue-600{% elif notification.notification_type == 'promotion' %}bg-amber-100 text-amber-600{% else %}bg-neutral-800 text-gray-400{% endif %}">
+                    <i class="{% if notification.notification_type == 'order' %}fa-solid fa-box{% elif notification.notification_type == 'promotion' %}fa-solid fa-bullhorn{% else %}fa-solid fa-bell{% endif %}  "></i>
+                </div>
+                
+                <div class="flex-1 min-w-0">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                            {{ notification.get_notification_type_display }}
+                        </span>
+                        <span class="text-[10px] font-medium text-gray-400">
+                            {{ notification.user_created_at|date:"d M, Y" }}
+                        </span>
+                    </div>
+                    <h3 class="text-base font-bold text-white mb-1 group-hover:text-brand-gold-hover transition-colors">
+                        {{ notification.title }}
+                    </h3>
+                    <p class="text-sm text-gray-500 leading-relaxed line-clamp-2">
+                        {{ notification.message }}
+                    </p>
+                </div>
+                
+                <div class="w-8 h-8 rounded-lg bg-neutral-800 text-gray-300 flex items-center justify-center group-hover:bg-brand-gold group-hover:text-white transition-all">
+                    <i class="fa-solid fa-chevron-right  "></i>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-24 px-8">
+        <div class="w-20 h-20 rounded-full bg-neutral-900 flex items-center justify-center mx-auto mb-6">
+            <i class="fa-regular fa-envelope-open   text-gray-200"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2 font-display">Your inbox is empty</h3>
+        <p class="text-gray-500 text-sm max-w-xs mx-auto">We'll notify you here when you have new messages or order updates.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block account_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle notification clicks
+        document.querySelectorAll('.notification-item').forEach(function(item) {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const notificationId = this.getAttribute('data-notification-id');
+                const link = this.getAttribute('data-link');
+                const isUnread = this.classList.contains('unread');
+                
+                const navigate = () => {
+                    if (link && link !== '#') {
+                        window.location.href = link;
+                    }
+                };
+
+                if (isUnread && notificationId) {
+                    // Mark as read via AJAX
+                    fetch('/api/notification/' + notificationId + '/read/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            this.classList.remove('unread', 'bg-brand-gold/10/10');
+                            const indicator = this.querySelector('.bg-brand-gold');
+                            if (indicator) indicator.remove();
+                        }
+                    })
+                    .catch(error => console.error('Error:', error))
+                    .finally(navigate);
+                } else {
+                    navigate();
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

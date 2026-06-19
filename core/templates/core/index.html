@@ -1,0 +1,679 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Brainbox Gadgets - Premium Tech E-Commerce{% endblock %}
+
+{% block content %}
+<!-- 1. Hero Grid Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-[fadeInUp_1s_ease-out]">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Main Banner Slider -->
+        <div class="lg:col-span-2 relative rounded-3xl overflow-hidden hero-carousel h-[400px] sm:h-[500px]">
+            <!-- Background Images (Fade in/out) -->
+            <div class="absolute inset-0 z-0">
+                <img src="{% static 'images/ecommax/home10-banner-1.jpg' %}" alt="Gaming Gear" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-1000 opacity-100 bg-slide" id="bg-0">
+                <img src="{% static 'images/ecommax/home10-banner-2.jpg' %}" alt="Bose Headphone" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-1000 opacity-0 bg-slide" id="bg-1">
+                <img src="{% static 'images/ecommax/home10-banner-3.jpg' %}" alt="Virtual Glasses" class="w-full h-full object-cover absolute inset-0 transition-opacity duration-1000 opacity-0 bg-slide" id="bg-2">
+            </div>
+
+            <div class="slide-track" id="slide-track">
+            <!-- Slide 1 -->
+            <div class="slide active">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center p-10 sm:p-16 z-10">
+                    <span class="text-brand-gold font-bold tracking-widest text-sm mb-4 uppercase inline-block category">Gaming gear</span>
+                    <h2 class="text-4xl sm:text-6xl font-display font-extrabold text-white leading-tight mb-6 title">Game controller</h2>
+                    <p class="text-gray-300 text-sm mb-8 description">Controller type: Wireless controller</p>
+                    <div class="shop-btn">
+                        <a href="/shop/" class="inline-flex items-center justify-center px-8 py-3.5 bg-white text-black font-bold rounded-full hover:bg-brand-gold hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center p-10 sm:p-16 z-10">
+                    <span class="text-brand-gold font-bold tracking-widest text-sm mb-4 uppercase inline-block category">Sound & Audio</span>
+                    <h2 class="text-4xl sm:text-6xl font-display font-extrabold text-white leading-tight mb-6 title">Bose Headphone</h2>
+                    <p class="text-gray-300 text-sm mb-8 description">Wireless Noise Cancelling</p>
+                    <div class="shop-btn">
+                        <a href="/shop/" class="inline-flex items-center justify-center px-8 py-3.5 bg-white text-black font-bold rounded-full hover:bg-brand-gold hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="slide">
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center p-10 sm:p-16 z-10">
+                    <span class="text-brand-gold font-bold tracking-widest text-sm mb-4 uppercase inline-block category">Virtual glasses</span>
+                    <h2 class="text-4xl sm:text-6xl font-display font-extrabold text-white leading-tight mb-6 title">Apple Vision</h2>
+                    <p class="text-gray-300 text-sm mb-8 description">A new dimension</p>
+                    <div class="shop-btn">
+                        <a href="/shop/" class="inline-flex items-center justify-center px-8 py-3.5 bg-white text-black font-bold rounded-full hover:bg-brand-gold hover:text-white transition-all duration-300 shadow-[0_0_15px_rgba(255,255,255,0.3)] hover:shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+                            Shop Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="absolute bottom-6 left-10 sm:left-16 flex items-center gap-4 z-10 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+                <button id="prev-btn" class="text-white hover:text-brand-gold transition-colors"><i class="fa-solid fa-chevron-left text-sm"></i></button>
+                <div class="flex gap-2 dots">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer transition-colors hover:bg-brand-gold dot active" onclick="goToSlide(0)"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer transition-colors hover:bg-brand-gold dot" onclick="goToSlide(1)"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/50 cursor-pointer transition-colors hover:bg-brand-gold dot" onclick="goToSlide(2)"></span>
+                </div>
+                <button id="next-btn" class="text-white hover:text-brand-gold transition-colors"><i class="fa-solid fa-chevron-right text-sm"></i></button>
+                <div class="w-px h-4 bg-white/30 mx-1"></div>
+                <button id="play-pause-btn" class="text-white hover:text-brand-gold transition-colors w-4 flex justify-center"><i class="fa-solid fa-pause text-xs"></i></button>
+            </div>
+        </div>
+
+        <!-- Right Column Banners -->
+        <div class="flex flex-col gap-6 h-[400px] sm:h-[500px]">
+            <!-- Top Banner -->
+            <div class="flex-1 relative rounded-3xl overflow-hidden group cursor-pointer">
+                <img src="{% static 'images/ecommax/home10-banner-2.jpg' %}" alt="Bose Headphone"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center p-8">
+                    <span
+                        class="text-brand-gold font-bold tracking-widest text-xs mb-2 uppercase animate-[fadeInUp_1s_ease-out_0.2s_both]">Sound
+                        & Audio</span>
+                    <h3 class="text-2xl font-bold text-white mb-2 animate-[fadeInUp_1s_ease-out_0.4s_both]">Bose
+                        Headphone</h3>
+                    <p class="text-gray-300 text-xs mb-4 animate-[fadeInUp_1s_ease-out_0.6s_both]">Wireless Noise
+                        Cancelling</p>
+                    <div class="animate-[fadeInUp_1s_ease-out_0.8s_both]">
+                        <a href="/shop/"
+                            class="text-xs font-bold text-white border-b-2 border-brand-gold pb-1 hover:text-brand-gold transition-colors inline-block hover:-translate-y-1 transform duration-300">Shop
+                            Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Banner -->
+            <div class="flex-1 relative rounded-3xl overflow-hidden group cursor-pointer">
+                <img src="{% static 'images/ecommax/home10-banner-3.jpg' %}" alt="Virtual Glasses"
+                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                <div
+                    class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center p-8">
+                    <span
+                        class="text-brand-gold font-bold tracking-widest text-xs mb-2 uppercase animate-[fadeInUp_1s_ease-out_0.2s_both]">Virtual
+                        glasses</span>
+                    <h3 class="text-2xl font-bold text-white mb-2 animate-[fadeInUp_1s_ease-out_0.4s_both]">Apple Vision
+                    </h3>
+                    <p class="text-gray-300 text-xs mb-4 animate-[fadeInUp_1s_ease-out_0.6s_both]">A new dimension</p>
+                    <div class="animate-[fadeInUp_1s_ease-out_0.8s_both]">
+                        <a href="/shop/"
+                            class="text-xs font-bold text-white border-b-2 border-brand-gold pb-1 hover:text-brand-gold transition-colors inline-block hover:-translate-y-1 transform duration-300">Shop
+                            Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Categories Carousel Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="swiper category-swiper pb-10">
+        <div class="swiper-wrapper">
+            <!-- Category Item -->
+            <div class="swiper-slide">
+                <a href="/shop/?category=game-console"
+                    class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-1.png' %}" alt="Game Console"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300 animate-[pulse-grow_3s_infinite]">
+                    </div>
+                    <span class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Game
+                        Console</span>
+                </a>
+            </div>
+            <!-- Category Item 2 -->
+            <div class="swiper-slide">
+                <a href="/shop/?category=camera" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-2.png' %}" alt="Camera"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span
+                        class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Camera</span>
+                </a>
+            </div>
+            <div class="swiper-slide">
+                <a href="/shop/?category=smartwatch" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-3.png' %}" alt="Smartwatch"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span
+                        class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Smartwatch</span>
+                </a>
+            </div>
+            <div class="swiper-slide">
+                <a href="/shop/?category=drone" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-4.png' %}" alt="Drone & Flycam"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Drone &
+                        Flycam</span>
+                </a>
+            </div>
+            <div class="swiper-slide">
+                <a href="/shop/?category=audio" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-5.png' %}" alt="Audio"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span
+                        class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Audio</span>
+                </a>
+            </div>
+            <div class="swiper-slide">
+                <a href="/shop/?category=computer" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-6.png' %}" alt="Computer"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span
+                        class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Computer</span>
+                </a>
+            </div>
+            <div class="swiper-slide">
+                <a href="/shop/?category=earbuds" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat7.png' %}" alt="Earbuds"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span
+                        class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Earbuds</span>
+                </a>
+            </div>
+            <div class="swiper-slide">
+                <a href="/shop/?category=speaker" class="flex flex-col items-center justify-center space-y-4 group">
+                    <div
+                        class="w-32 h-32 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center p-6 group-hover:border-brand-gold transition-colors duration-300 shadow-lg group-hover:shadow-brand-gold/20">
+                        <img src="{% static 'images/ecommax/cat-8.png' %}" alt="Bluetooth Speaker"
+                            class="w-full h-full object-contain transform group-hover:scale-110 group-hover:-translate-y-2 transition-transform duration-300">
+                    </div>
+                    <span
+                        class="text-white font-semibold text-sm group-hover:text-brand-gold transition-colors">Speaker</span>
+                </a>
+            </div>
+        </div>
+        <!-- Pagination -->
+        <div class="swiper-pagination !bottom-0 hidden sm:block"></div>
+    </div>
+</section>
+
+<!-- 3. Store Policies (Icon Boxes) -->
+<section class="border-y border-neutral-800 py-8 bg-neutral-950/50 my-10 relative overflow-hidden">
+    <div class="absolute inset-0 bg-brand-gold/5 blur-[100px] rounded-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-neutral-800">
+            <!-- Policy 1 -->
+            <div class="px-6 py-4 md:py-0 flex flex-col sm:flex-row items-center gap-4 text-left group">
+                <div
+                    class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full bg-brand-gold/10 group-hover:bg-brand-gold transition-colors duration-300">
+                    <img src="{% static 'images/ecommax/policy-icon-1.svg' %}" alt="Free Delivery"
+                        class="w-6 h-6 filter group-hover:brightness-0 group-hover:invert transition-all duration-300 group-hover:rotate-[360deg]">
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-1">FREE US DELIVERY</h4>
+                    <p class="text-xs text-gray-400">For US customers or orders over $200</p>
+                </div>
+            </div>
+            <!-- Policy 2 -->
+            <div class="px-6 py-4 md:py-0 flex flex-col sm:flex-row items-center gap-4 text-left group">
+                <div
+                    class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full bg-brand-gold/10 group-hover:bg-brand-gold transition-colors duration-300">
+                    <img src="{% static 'images/ecommax/policy-icon-2.svg' %}" alt="Secure Payment"
+                        class="w-6 h-6 filter group-hover:brightness-0 group-hover:invert transition-all duration-300 group-hover:rotate-[360deg]">
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-1">SECURE PAYMENT</h4>
+                    <p class="text-xs text-gray-400">We accept Visa, Mastercard and Discover</p>
+                </div>
+            </div>
+            <!-- Policy 3 -->
+            <div class="px-6 py-4 md:py-0 flex flex-col sm:flex-row items-center gap-4 text-left group">
+                <div
+                    class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full bg-brand-gold/10 group-hover:bg-brand-gold transition-colors duration-300">
+                    <img src="{% static 'images/ecommax/policy-icon-3.svg' %}" alt="1 Year Warranty"
+                        class="w-6 h-6 filter group-hover:brightness-0 group-hover:invert transition-all duration-300 group-hover:rotate-[360deg]">
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-1">1 YEAR WARRANTY</h4>
+                    <p class="text-xs text-gray-400">All of our products are covered by 1 year warranty</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. Promo Banners -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Banner 1 -->
+        <div class="relative rounded-3xl overflow-hidden group cursor-pointer h-64 sm:h-80">
+            <img src="{% static 'images/ecommax/home10-banner-4.jpg' %}" alt="Macbook Pro"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center p-10">
+                <h3
+                    class="text-2xl sm:text-4xl font-bold text-white mb-2 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                    Macbook Pro 16</h3>
+                <p
+                    class="text-gray-300 text-sm mb-6 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                    2K Fullview Touch Display</p>
+                <div
+                    class="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 delay-150">
+                    <a href="/shop/"
+                        class="inline-flex items-center justify-center px-6 py-2.5 bg-brand-gold text-brand-dark font-bold rounded-full hover:bg-white transition-colors duration-300">
+                        Shop Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Banner 2 -->
+        <div class="relative rounded-3xl overflow-hidden group cursor-pointer h-64 sm:h-80">
+            <img src="{% static 'images/ecommax/home10-banner-5.jpg' %}" alt="Smart Speaker"
+                class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <div
+                class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/40 to-transparent flex flex-col justify-center items-end text-right p-10">
+                <span
+                    class="text-brand-gold font-bold tracking-widest text-xs mb-2 uppercase transform translate-x-4 group-hover:translate-x-0 transition-transform duration-500">Smart
+                    speaker</span>
+                <h3
+                    class="text-2xl sm:text-4xl font-bold text-white mb-2 transform translate-x-4 group-hover:translate-x-0 transition-transform duration-500 delay-75">
+                    Dual-Speaker</h3>
+                <p
+                    class="text-gray-300 text-sm mb-6 transform translate-x-4 group-hover:translate-x-0 transition-transform duration-500 delay-100">
+                    True sound</p>
+                <div
+                    class="transform translate-x-4 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-500 delay-150">
+                    <a href="/shop/"
+                        class="inline-flex items-center justify-center px-6 py-2.5 bg-white text-black font-bold rounded-full hover:bg-brand-gold hover:text-white transition-all duration-300">
+                        Shop Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Latest Products Showcase -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 mb-20">
+    <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl sm:text-3xl font-display font-bold text-white">Latest Arrivals</h2>
+        <a href="/shop/" class="text-sm font-semibold text-brand-gold hover:text-white transition-colors">View All Deals
+            <i class="fa-solid fa-arrow-right ml-1"></i></a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        {% for product in recent_products %}
+        <div
+            class="group bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden hover:border-brand-gold/50 transition-colors">
+            <div class="relative aspect-square overflow-hidden bg-white/5 flex items-center justify-center p-4">
+                {% if product.images.all|length > 1 %}
+                <img src="{{ product.images.all.0.image.url }}" alt="{{ product.title }}"
+                    class="w-full h-full object-contain transition-opacity duration-500 group-hover:opacity-0 absolute inset-0 p-4">
+                <img src="{{ product.images.all.1.image.url }}" alt="{{ product.title }}"
+                    class="w-full h-full object-contain transition-all duration-700 opacity-0 group-hover:opacity-100 group-hover:scale-110 absolute inset-0 p-4">
+                {% elif product.images.first %}
+                <img src="{{ product.images.first.image.url }}" alt="{{ product.title }}"
+                    class="w-full h-full object-contain group-hover:scale-110 transition-transform duration-700 absolute inset-0 p-4">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center bg-neutral-800 text-gray-500">No Image</div>
+                {% endif %}
+
+                {% if product.variants.first and product.variants.first.stock == 0 %}
+                <span
+                    class="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded z-10">Out
+                    of Stock</span>
+                {% endif %}
+
+                <!-- Hover Actions -->
+                <div
+                    class="absolute inset-x-0 bottom-4 flex justify-center gap-2 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-300 z-10">
+                    {% if product.variants.first and product.variants.first.stock > 0 %}
+                    <button hx-post="{% url 'orders:cart_add' %}"
+                            hx-vals='{"variant_id": "{{ product.variants.first.id }}", "quantity": 1}'
+                            hx-target="#cart-drawer-content" 
+                            hx-swap="innerHTML"
+                            hx-indicator="#cart-spinner"
+                            @click="cartDrawerOpen = true"
+                            class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-brand-gold hover:text-white transform hover:scale-110 transition-all shadow-lg focus:outline-none"
+                            title="Add to Cart">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                    </button>
+                    {% else %}
+                    <button disabled
+                            class="w-10 h-10 rounded-full bg-gray-300 text-gray-500 flex items-center justify-center cursor-not-allowed shadow-lg"
+                            title="Out of Stock">
+                        <i class="fa-solid fa-cart-shopping text-sm"></i>
+                    </button>
+                    {% endif %}
+                    <a href="{% url 'store:product_detail' product.slug %}"
+                        class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-brand-gold hover:text-white transform hover:scale-110 transition-all shadow-lg"
+                        title="Quick View">
+                        <i class="fa-solid fa-eye text-sm"></i>
+                    </a>
+                    {% if user.is_authenticated %}
+                    <button hx-post="{% url 'store:wishlist_toggle' product.id %}"
+                            hx-swap="none"
+                            class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-brand-gold hover:text-white transform hover:scale-110 transition-all shadow-lg focus:outline-none"
+                            title="Wishlist">
+                        <i class="fa-regular fa-heart text-sm"></i>
+                    </button>
+                    {% else %}
+                    <a href="{% url 'account_login' %}"
+                        class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:bg-brand-gold hover:text-white transform hover:scale-110 transition-all shadow-lg"
+                        title="Login to Wishlist">
+                        <i class="fa-regular fa-heart text-sm"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="p-4 sm:p-5 relative z-10 bg-neutral-900 border-t border-neutral-800/50">
+                <div class="flex items-center gap-1 text-brand-gold text-[10px] sm:text-xs mb-2">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                        class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <h3
+                    class="text-sm sm:text-base font-semibold text-white mb-2 truncate group-hover:text-brand-gold transition-colors">
+                    {{ product.title }}</h3>
+                <div class="flex items-center justify-between">
+                    <span class="text-brand-gold font-bold">${{ product.price }}</span>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-gray-400 col-span-full">No products available at the moment.</p>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap');
+
+    body {
+        font-family: 'Bai Jamjuree', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .font-display {
+        font-family: 'Bai Jamjuree', sans-serif;
+        font-weight: 700;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translate3d(0, 40px, 0);
+        }
+
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes pulse-grow {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    /* Custom Scrollbar for modern Ecommax 10 look */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #171717;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #d4af37;
+        /* brand-gold */
+    }
+
+    /* Hero Carousel Animations */
+    .slide-track {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); 
+    }
+    .hero-carousel .slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+    }
+    .hero-carousel .slide.active {
+        opacity: 1;
+        z-index: 1;
+    }
+    .category, .title, .description, .shop-btn, .slide-image {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); 
+    }
+
+    .hero-carousel .slide.active .category, 
+    .hero-carousel .slide.active .title, 
+    .hero-carousel .slide.active .description, 
+    .hero-carousel .slide.active .shop-btn, 
+    .hero-carousel .slide.active .slide-image {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .hero-carousel .slide.active .category {
+        transition-delay: 0.2s; 
+    }
+
+    .hero-carousel .slide.active .title {
+        transition-delay: 0.3s; 
+    }
+
+    .hero-carousel .slide.active .description, 
+    .hero-carousel .slide.active .slide-image {
+        transition-delay: 0.4s; 
+    }
+
+    .hero-carousel .slide.active .shop-btn {
+        transition-delay: 0.5s; 
+    }
+
+    /* Control Active Dot */
+    .hero-carousel .dot.active {
+        background-color: #D0AC62; /* brand-gold */
+        width: 1.5rem; /* Elongated active dot for modern feel */
+    }
+
+    /* Swiper Category Pagination */
+    .swiper-pagination-bullet {
+        background: rgba(255, 255, 255, 0.3) !important;
+        opacity: 1 !important;
+        width: 8px !important;
+        height: 8px !important;
+        transition: all 0.3s ease !important;
+    }
+    
+    .swiper-pagination-bullet-active {
+        background: #D0AC62 !important; /* brand-gold */
+        width: 20px !important;
+        border-radius: 4px !important;
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (typeof Swiper !== 'undefined') {
+            const categorySwiper = new Swiper('.category-swiper', {
+                slidesPerView: 2,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                breakpoints: {
+                    640: {
+                        slidesPerView: 3,
+                        spaceBetween: 20,
+                    },
+                    768: {
+                        slidesPerView: 5,
+                        spaceBetween: 30,
+                    },
+                    1024: {
+                        slidesPerView: 7,
+                        spaceBetween: 30,
+                    },
+                }
+            });
+        }
+    });
+
+    // Custom Hero Carousel JS
+    const track = document.getElementById('slide-track');
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let currentSlide = 0;
+    let slideInterval;
+    let isPlaying = true;
+
+    function initSlider() {
+      if(slides.length > 0) {
+        startSlideShow();
+      }
+    }
+
+    function updateSlider() {
+      if (track) {
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      }
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+
+      const bgSlides = document.querySelectorAll('.bg-slide');
+      bgSlides.forEach((bg, index) => {
+          if(index === currentSlide) {
+              bg.classList.remove('opacity-0');
+              bg.classList.add('opacity-100');
+          } else {
+              bg.classList.remove('opacity-100');
+              bg.classList.add('opacity-0');
+          }
+      });
+
+      if(slides[currentSlide] && dots[currentSlide]) {
+          slides[currentSlide].classList.add('active');
+          dots[currentSlide].classList.add('active');
+      }
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateSlider();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      updateSlider();
+    }
+
+    window.goToSlide = function(index) {
+      currentSlide = index;
+      updateSlider();
+      resetInterval();
+    };
+
+    function startSlideShow() {
+      slideInterval = setInterval(nextSlide, 5000);
+    }
+
+    function resetInterval() {
+      if (isPlaying) {
+        clearInterval(slideInterval);
+        startSlideShow();
+      }
+    }
+
+    const nextBtn = document.getElementById('next-btn');
+    if(nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          nextSlide();
+          resetInterval();
+        });
+    }
+
+    const prevBtn = document.getElementById('prev-btn');
+    if(prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          prevSlide();
+          resetInterval();
+        });
+    }
+
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    if(playPauseBtn) {
+        playPauseBtn.addEventListener('click', (e) => {
+          isPlaying = !isPlaying;
+          const btn = document.getElementById('play-pause-btn');
+          if (isPlaying) {
+            btn.innerHTML = '<i class="fa-solid fa-pause text-xs"></i>';
+            startSlideShow();
+          } else {
+            btn.innerHTML = '<i class="fa-solid fa-play text-xs"></i>';
+            clearInterval(slideInterval);
+          }
+        });
+    }
+
+    initSlider();
+</script>
+{% endblock %}

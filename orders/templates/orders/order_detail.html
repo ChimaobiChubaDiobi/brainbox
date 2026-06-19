@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Order #{{ order.order_number }} - J.G.C Emporium{% endblock %}
+
+{% block content %}
+<div class="bg-brand-dark min-h-screen py-8">
+    <div class="max-w-[1400px] mx-auto px-4">
+
+        <!-- Breadcrumb -->
+        <nav class="flex items-center gap-2 text-sm text-gray-400 mb-8">
+            <a href="{% url 'core:index' %}" class="hover:text-brand-gold transition-colors flex items-center gap-1.5">
+                <i class="fa-solid fa-house h-4 w-4"></i> Home
+            </a>
+            <i class="fa-solid fa-chevron-right h-4 w-4"></i>
+            <a href="{% url 'orders:orders' %}" class="hover:text-brand-gold transition-colors">My Orders</a>
+            <i class="fa-solid fa-chevron-right h-4 w-4"></i>
+            <span class="text-white font-semibold">Order Details</span>
+        </nav>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span
+                        class="px-3 py-1 bg-brand-gold/10 text-brand-gold rounded-lg text-xs font-black uppercase tracking-widest">Order
+                        Details</span>
+                    <span class="text-gray-400 font-bold text-sm">Placed on {{ order.created_at|date:"d M Y, H:i" }}</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-black text-white uppercase tracking-tighter">Order #{{ order.order_number }}</h1>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{% url 'orders:generate_invoice' order.order_number %}" target="_blank"
+                    class="flex items-center gap-2 px-6 py-3 bg-neutral-900 border border-neutral-800 text-white font-bold rounded-2xl hover:bg-neutral-800 transition-all active:scale-95">
+                    <i class="fa-solid fa-download h-5 w-5"></i> Download Invoice
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left Column: Items and Status -->
+            <div class="lg:col-span-8 space-y-8">
+
+                <!-- Order Status Card -->
+                <div class="bg-brand-card rounded-[2.5rem] border border-neutral-800 overflow-hidden shadow-card p-8 md:p-10">
+                    <div class="flex items-center justify-between mb-10">
+                        <h2
+                            class="text-xl font-black text-white uppercase tracking-widest flex items-center gap-3">
+                            <span class="h-1 w-6 bg-brand-gold rounded-full"></span>
+                            Order Journey
+                        </h2>
+                        <div class="flex items-center gap-2">
+                            {% if order.status == 'delivered' %}
+                            <span
+                                class="px-4 py-1.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check h-4 w-4"></i> Delivered
+                            </span>
+                            {% elif order.status == 'cancelled' or order.status == 'returned' %}
+                            <span
+                                class="px-4 py-1.5 bg-red-100 text-red-800 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-xmark h-4 w-4"></i> {{ order.get_status_display }}
+                            </span>
+                            {% elif order.status == 'pending' %}
+                            <span
+                                class="px-4 py-1.5 bg-amber-100 text-amber-800 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock h-4 w-4"></i> {{ order.get_status_display }}
+                            </span>
+                            {% elif order.status == 'shipped' %}
+                            <span
+                                class="px-4 py-1.5 bg-blue-100 text-blue-800 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-truck h-4 w-4"></i> {{ order.get_status_display }}
+                            </span>
+                            {% elif order.status == 'confirmed' %}
+                            <span
+                                class="px-4 py-1.5 bg-indigo-100 text-indigo-800 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-wallet h-4 w-4"></i> {{ order.get_status_display }}
+                            </span>
+                            {% elif order.status == 'processing' %}
+                            <span
+                                class="px-4 py-1.5 bg-blue-100 text-blue-800 rounded-full text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-spinner fa-spin h-4 w-4 animate-spin"></i> {{ order.get_status_display }}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    {% if order.status not in 'cancelled,returned,refunded' %}
+                    <div class="relative flex flex-col md:flex-row justify-between gap-8 md:gap-4">
+                        <!-- Connecting Line (Desktop) -->
+                        <div class="hidden md:block absolute top-[26px] left-[40px] right-[40px] h-0.5 bg-white/10 z-0">
+                        </div>
+
+                        {% for step in status_timeline %}
+                        <div class="relative z-10 flex md:flex-col items-center gap-4 md:text-center flex-1">
+                            <div
+                                class="w-14 h-14 rounded-2xl flex items-center justify-center border-4 border-brand-card transition-all duration-500
+                                {% if step.completed %}bg-green-600 text-white shadow-lg shadow-green-500/20{% elif forloop.counter0 == 0 and not step.completed %}bg-brand-gold text-brand-dark shadow-lg shadow-brand-gold/30{% else %}bg-neutral-800 text-gray-400{% endif %}">
+                                <i class="{% if step.completed %}fa-solid fa-check{% else %}{{ step.icon|default:'fa-solid fa-circle' }}{% endif %} h-6 w-6"></i>
+                            </div>
+                            <div>
+                                <div
+                                    class="font-black text-sm uppercase tracking-wider
+                                    {% if step.completed %}text-green-600{% elif forloop.counter0 == 0 and not step.completed %}text-brand-gold{% else %}text-gray-400{% endif %}">
+                                    {{ step.label }}
+                                </div>
+                                {% if step.date %}
+                                <div class="text-[10px] font-bold text-gray-400 mt-1">{{ step.date|date:"d M, H:i" }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="bg-red-500/10 border border-red-100 rounded-2xl p-6 flex items-center gap-4 text-red-600">
+                        <i class="fa-solid fa-circle-exclamation h-6 w-6"></i>
+                        <div>
+                            <p class="font-black uppercase tracking-widest text-sm">Order Cancelled</p>
+                            <p class="text-sm font-medium opacity-80">This order has been cancelled and will not be
+                                processed further.</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if estimated_delivery and order.status not in 'delivered,cancelled' %}
+                    <div
+                        class="mt-12 p-6 bg-brand-gold/5 rounded-2xl border border-primary/10 flex items-center justify-center gap-3">
+                        <i class="fa-regular fa-calendar h-5 w-5 text-brand-gold"></i>
+                        <span class="text-sm font-bold text-white">Estimated Delivery: <span
+                                class="text-brand-gold">{{ estimated_delivery|date:"d M Y" }}</span></span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Order Items Card -->
+                <div class="bg-brand-card rounded-[2.5rem] border border-neutral-800 overflow-hidden shadow-card">
+                    <div class="p-8 border-b border-neutral-800">
+                        <h2
+                            class="text-xl font-black text-white uppercase tracking-widest flex items-center gap-3">
+                            <span class="h-1 w-6 bg-brand-gold rounded-full"></span>
+                            Order Items ({{ order.items.count }})
+                        </h2>
+                    </div>
+
+                    <div class="divide-y divide-neutral-800">
+                        {% for shipment in items_by_vendor %}
+                        <div class="p-8 space-y-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-store h-4 w-4 text-gray-400"></i>
+                                    <span class="text-sm font-bold text-gray-400">Sold by <span
+                                            class="text-white">{{ shipment.vendor.business_name }}</span></span>
+                                </div>
+                                {% if shipment.vendor.is_verified %}
+                                <span
+                                    class="px-3 py-1 bg-orange-100 text-orange-600 rounded-lg text-[10px] font-black uppercase tracking-widest flex items-center gap-1">
+                                    <i class="fa-solid fa-circle h-3 w-3"></i> Express
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            {% for item in shipment.items %}
+                            <div class="flex flex-col sm:flex-row gap-6 py-4">
+                                <!-- Item Image -->
+                                <a href="{% url 'store:product_detail' item.variant.variant.product.slug %}"
+                                    class="shrink-0 w-24 h-24 bg-neutral-800/30 rounded-2xl p-2 border border-neutral-800 flex items-center justify-center overflow-hidden hover:border-primary transition-colors skeleton-placeholder">
+                                    {% if item.variant.variant.product.images.first %}
+                                    <img src="{{ item.variant.variant.product.images.first.image.url }}" alt="{{ item.product_name }}"
+                                        class="w-full h-full object-contain opacity-0"
+                                        onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton-placeholder');">
+                                    {% else %}
+                                    <img src="{% static 'images/no-image.png' %}" alt="{{ item.product_name }}"
+                                        class="w-full h-full object-contain opacity-0"
+                                        onload="this.classList.remove('opacity-0'); this.parentElement.classList.remove('skeleton-placeholder');">
+                                    {% endif %}
+                                </a>
+
+                                <!-- Item Details -->
+                                <div class="flex-grow">
+                                    <div class="flex justify-between items-start gap-4 mb-2">
+                                        <a href="{% url 'store:product_detail' item.variant.variant.product.slug %}"
+                                            class="font-bold text-lg text-white hover:text-brand-gold transition-colors line-clamp-1">
+                                            {{ item.product_name }}
+                                        </a>
+                                        <div class="text-right">
+                                            <div class="font-black text-lg text-white">₦ {{ item.total|floatformat:0|intcomma }}</div>
+                                            <div class="text-[10px] font-bold text-gray-400">₦ {{ item.price|floatformat:0|intcomma }} each</div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        class="flex flex-wrap items-center gap-4 text-sm font-semibold text-gray-400">
+                                        {% if item.variant.variant.product.brand %}
+                                        <div class="flex items-center gap-1">
+                                            <i class="fa-solid fa-circle h-3.5 w-3.5"></i> {{ item.variant.variant.product.brand.name }}
+                                        </div>
+                                        {% endif %}
+                                        {% if item.variant_name %}
+                                        <div class="flex items-center gap-1">
+                                            <i class="fa-solid fa-circle h-3.5 w-3.5"></i> {{ item.variant_name }}
+                                        </div>
+                                        {% endif %}
+                                        <div class="flex items-center gap-1">
+                                            <i class="fa-solid fa-box h-3.5 w-3.5"></i> Qty: {{ item.quantity }}
+                                        </div>
+                                    </div>
+
+                                    {% if order.status == 'delivered' %}
+                                    <div class="mt-4 flex items-center gap-3">
+                                        {% if item.variant.product.id in reviewed_items %}
+                                        <a href="{% url 'submit_review' item.variant.product.id %}?next={% url 'order_detail' order.id %}"
+                                            class="text-xs font-black text-brand-gold uppercase tracking-widest flex items-center gap-1.5 hover:text-primary-glow transition-colors">
+                                            <i class="fa-solid fa-pen h-3.5 w-3.5"></i> Edit Review
+                                        </a>
+                                        {% elif item.variant.product.id in reviewable_items %}
+                                        <a href="{% url 'submit_review' item.variant.product.id %}?next={% url 'order_detail' order.id %}"
+                                            class="text-xs font-black text-brand-gold uppercase tracking-widest flex items-center gap-1.5 hover:text-primary-glow transition-colors">
+                                            <i class="fa-solid fa-star h-3.5 w-3.5"></i> Write a Review
+                                        </a>
+                                        {% endif %}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Info and Summary -->
+            <div class="lg:col-span-4 space-y-8 sticky top-24">
+
+                <!-- Order Summary Card -->
+                <div class="bg-brand-card rounded-[2.5rem] border border-neutral-800 overflow-hidden shadow-card p-8">
+                    <h2
+                        class="text-lg font-black text-white uppercase tracking-widest mb-6 flex items-center gap-3">
+                        <span class="h-1 w-6 bg-brand-gold rounded-full"></span>
+                        Summary
+                    </h2>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-gray-400">Subtotal</span>
+                            <span class="text-white">₦ {{ order.subtotal|floatformat:0|intcomma }}</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-gray-400">Delivery Fee</span>
+                            <span class="text-white">₦ {{ order.delivery_fee|floatformat:0|intcomma }}</span>
+                        </div>
+                        {% if order.discount > 0 %}
+                        <div class="flex justify-between items-center text-sm font-bold">
+                            <span class="text-gray-400">Discount</span>
+                            <span class="text-green-600">-₦ {{ order.discount|floatformat:0|intcomma }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="pt-6 border-t border-neutral-800 flex justify-between items-center mb-2">
+                        <span class="text-lg font-black text-white">Total</span>
+                        <span class="text-3xl font-black text-brand-gold">₦ {{ order.total|floatformat:0|intcomma }}</span>
+                    </div>
+                    <p class="text-[10px] font-bold text-gray-400 text-right uppercase tracking-wider mb-8">VAT
+                        Included</p>
+
+                    <div class="p-4 bg-neutral-800/30 rounded-2xl border border-neutral-800">
+                        <div
+                            class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-circle h-3 w-3"></i> Payment Information
+                        </div>
+                        {% if payment %}
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold text-white">{{ payment.get_payment_method_display }}</span>
+                            <span class="px-2 py-0.5 {% if payment.status == 'completed' %}bg-green-100 text-green-700{% else %}bg-amber-100 text-amber-700{% endif %} rounded text-[9px] font-black uppercase">{{ payment.get_status_display }}</span>
+                        </div>
+                        {% if payment.transaction_id %}
+                        <div class="text-[10px] font-mono text-gray-400 break-all">{{ payment.transaction_id }}</div>
+                        {% endif %}
+                        {% else %}
+                        <p class="text-xs font-bold text-gray-400">No payment info available</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Delivery Information Card -->
+                <div class="bg-brand-card rounded-[2.5rem] border border-neutral-800 overflow-hidden shadow-card p-8">
+                    <h2
+                        class="text-lg font-black text-white uppercase tracking-widest mb-6 flex items-center gap-3">
+                        <span class="h-1 w-6 bg-brand-gold rounded-full"></span>
+                        Delivery
+                    </h2>
+
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1.5 bg-neutral-800/50 rounded-xl text-xs font-black text-brand-gold uppercase tracking-widest mb-6">
+                        {% if order.delivery_method == 'pickup_station' %}
+                        <i class="fa-solid fa-store h-3.5 w-3.5"></i> Pickup Station
+                        {% else %}
+                        <i class="fa-solid fa-truck h-3.5 w-3.5"></i> Home Delivery
+                        {% endif %}
+                    </div>
+
+                    <div class="space-y-4">
+                        {% if order.delivery_method == 'pickup_station' and order.pickup_station %}
+                        <div class="space-y-1">
+                            <div class="font-black text-white text-sm">{{ order.pickup_station.name }}</div>
+                            <div class="text-xs font-medium text-gray-400 leading-relaxed">{{ order.pickup_station.address }}</div>
+                            <div class="text-xs font-medium text-gray-400">{{ order.pickup_station.city }}, {{ order.pickup_station.state }}</div>
+                            <div class="text-xs font-bold text-white mt-2">Hours: {{ order.pickup_station.operating_hours }}</div>
+                        </div>
+                        {% elif order.delivery_address %}
+                        <div class="space-y-1">
+                            <div class="font-black text-white text-sm">{{ order.delivery_address.full_name }}</div>
+                            <div class="text-xs font-bold text-brand-gold">{{ order.delivery_address.phone_number }}</div>
+                            <div class="text-xs font-medium text-gray-400 leading-relaxed mt-2">{{ order.delivery_address.street_address }}</div>
+                            <div class="text-xs font-medium text-gray-400">{{ order.delivery_address.area }}, {{ order.delivery_address.city }}</div>
+                            <div class="text-xs font-medium text-gray-400">{{ order.delivery_address.state }}
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        {% if order.tracking_number %}
+                        <div class="pt-6 border-t border-neutral-800 mt-4">
+                            <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-2">
+                                Tracking Number</div>
+                            <div
+                                class="px-4 py-2 bg-brand-dark border border-neutral-800 rounded-xl font-mono text-xs font-bold text-white break-all">
+                                {{ order.tracking_number }}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Help Card -->
+                <div
+                    class="bg-gradient-to-br from-primary to-primary-glow rounded-[2rem] p-8 text-primary-foreground shadow-elegant">
+                    <h3 class="text-lg font-black uppercase tracking-widest mb-2">Need Help?</h3>
+                    <p class="text-sm font-medium opacity-90 mb-6">Have questions about your order or delivery?</p>
+                    <a href="#"
+                        class="flex items-center justify-center gap-2 w-full py-3 bg-brand-card text-brand-gold rounded-xl font-black text-sm hover:shadow-lg transition-all active:scale-95">
+                        <i class="fa-solid fa-circle h-4 w-4"></i> Contact Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize Lucide icons if they exist
+    document.addEventListener('DOMContentLoaded', function () {
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+    });
+</script>
+{% endblock %}

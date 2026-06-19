@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Checkout - Brainbox Gadgets{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-brand-dark min-h-screen" x-data="{ deliveryMethod: '{{ delivery_method }}' }">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <h1 class="text-3xl font-display font-extrabold text-white tracking-wider mb-8 border-b border-brand-gold/15 pb-6">
+            CHECKOUT
+        </h1>
+
+        <!-- Messages / Alerts -->
+        {% if messages %}
+        <div class="space-y-4 mb-8">
+            {% for message in messages %}
+            <div class="p-4 rounded-xl text-sm font-medium border {% if message.tags == 'success' %}bg-green-500/10 border-green-500/20 text-green-400{% else %}bg-red-500/10 border-red-500/20 text-red-400{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <form action="." method="POST" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+            {% csrf_token %}
+            
+            <!-- Left: Checkout Forms -->
+            <div class="lg:col-span-2 space-y-6">
+                
+                <!-- Contact Details -->
+                <div class="p-8 rounded-3xl bg-brand-card border border-neutral-850 space-y-6">
+                    <h3 class="font-display font-bold text-white text-base tracking-wider uppercase border-b border-neutral-800 pb-3">
+                        1. Contact Information
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div>
+                            <label for="full_name" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">FULL NAME</label>
+                            <input type="text" name="full_name" id="full_name" required
+                                value="{% if user.is_authenticated %}{{ user.get_full_name }}{% endif %}"
+                                class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-white rounded-xl px-4 py-3.5 outline-none transition-all placeholder:text-gray-600"
+                                placeholder="Enter full name">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">EMAIL ADDRESS</label>
+                            <input type="email" name="email" id="email" required
+                                value="{% if user.is_authenticated %}{{ user.email }}{% endif %}"
+                                class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-white rounded-xl px-4 py-3.5 outline-none transition-all placeholder:text-gray-600"
+                                placeholder="Enter email address">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="phone" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">PHONE NUMBER</label>
+                            <input type="tel" name="phone" id="phone" required
+                                value="{% if user.is_authenticated %}{{ user.phone_number }}{% endif %}"
+                                class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-white rounded-xl px-4 py-3.5 outline-none transition-all placeholder:text-gray-600"
+                                placeholder="e.g. +234 813 292 0593">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Method -->
+                <div class="p-8 rounded-3xl bg-brand-card border border-neutral-850 space-y-6">
+                    <h3 class="font-display font-bold text-white text-base tracking-wider uppercase border-b border-neutral-800 pb-3">
+                        2. Delivery Option
+                    </h3>
+
+                    <!-- Toggle tabs -->
+                    <div class="flex gap-4">
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="delivery_method" value="HOME" class="sr-only" x-model="deliveryMethod">
+                            <div class="p-4 rounded-2xl border text-center transition-all"
+                                 :class="deliveryMethod === 'HOME' ? 'border-brand-gold bg-brand-gold/5 text-brand-gold' : 'border-neutral-800 bg-neutral-950 text-gray-400'">
+                                <i class="fa-solid fa-house text-lg mb-2 block"></i>
+                                <span class="text-xs font-bold tracking-wider uppercase">Home Delivery</span>
+                            </div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="delivery_method" value="PICKUP" class="sr-only" x-model="deliveryMethod">
+                            <div class="p-4 rounded-2xl border text-center transition-all"
+                                 :class="deliveryMethod === 'PICKUP' ? 'border-brand-gold bg-brand-gold/5 text-brand-gold' : 'border-neutral-800 bg-neutral-950 text-gray-400'">
+                                <i class="fa-solid fa-building-flag text-lg mb-2 block"></i>
+                                <span class="text-xs font-bold tracking-wider uppercase">Pickup Station</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Home Delivery Form -->
+                    <div x-show="deliveryMethod === 'HOME'" class="space-y-4">
+                        <div>
+                            <label for="zone-select" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">DELIVERY ZONE</label>
+                            <!-- Submit form via HTMX to update shipping fee and totals -->
+                            <select name="zone" id="zone-select" 
+                                    hx-post="{% url 'orders:checkout' %}"
+                                    hx-target="body"
+                                    class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-gray-300 rounded-xl px-4 py-3.5 outline-none">
+                                <option value="">Select a delivery zone</option>
+                                {% for zone in zones %}
+                                <option value="{{ zone.id }}" {% if request.POST.zone == zone.id|stringformat:"s" %}selected{% endif %}>
+                                    {{ zone.zone }} (+₦{{ zone.delivery_fee|intcomma }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label for="address" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">STREET ADDRESS</label>
+                            <input type="text" name="address" id="address" 
+                                class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-white rounded-xl px-4 py-3.5 outline-none placeholder:text-gray-600"
+                                placeholder="Enter address details">
+                        </div>
+                        <div>
+                            <label for="city" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">CITY / STATE</label>
+                            <input type="text" name="city" id="city" 
+                                class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-white rounded-xl px-4 py-3.5 outline-none placeholder:text-gray-600"
+                                placeholder="e.g. Ikeja, Lagos">
+                        </div>
+                    </div>
+
+                    <!-- Pickup Station Form -->
+                    <div x-show="deliveryMethod === 'PICKUP'" class="space-y-4">
+                        <div>
+                            <label for="pickup-select" class="block text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">SELECT STATION</label>
+                            <select name="pickup_station" id="pickup-select" class="w-full bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-gray-300 rounded-xl px-4 py-3.5 outline-none">
+                                <option value="">Select a pickup station</option>
+                                {% for station in pickup_stations %}
+                                <option value="{{ station.id }}">
+                                    {{ station.name }} - {{ station.detailed_address }} ({{ station.opening_hours }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right: Order Details and Checkout Summary -->
+            <div class="lg:col-span-1 p-8 rounded-3xl bg-brand-card border border-neutral-850 space-y-6">
+                <h3 class="font-display font-bold text-white text-base tracking-wider uppercase border-b border-neutral-800 pb-3">
+                    Your Order
+                </h3>
+                
+                <!-- Items list summary -->
+                <div class="space-y-3 max-h-40 overflow-y-auto pr-2">
+                    {% for item in items %}
+                    <div class="flex justify-between text-xs text-gray-400">
+                        <span class="truncate max-w-[180px]">{{ item.quantity }} x {{ item.variant.product.title }}</span>
+                        <span class="text-white">₦{{ item.variant.total_price|intcomma }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="h-px bg-neutral-800 my-4"></div>
+
+                <!-- Coupon Input -->
+                <div class="space-y-2">
+                    <label class="block text-[10px] font-semibold text-gray-500 uppercase tracking-widest">PROMO / COUPON CODE</label>
+                    <div class="flex gap-2">
+                        <input type="text" name="coupon_code" value="{% if coupon %}{{ coupon.code }}{% endif %}"
+                            class="flex-1 bg-neutral-950 border border-neutral-800 focus:border-brand-gold text-sm text-white rounded-xl px-4 py-2 outline-none uppercase placeholder:text-gray-600"
+                            placeholder="CODE">
+                        <button type="submit" name="apply_coupon" hx-post="{% url 'orders:checkout' %}" hx-target="body"
+                            class="px-4 py-2 bg-neutral-900 border border-neutral-800 hover:border-brand-gold/40 text-brand-gold font-bold text-xs rounded-xl transition-all">
+                            APPLY
+                        </button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-neutral-800 my-4"></div>
+
+                <!-- Price summary -->
+                <div class="space-y-4 text-sm text-gray-400">
+                    <div class="flex justify-between">
+                        <span>Subtotal</span>
+                        <span class="text-white font-semibold">₦{{ subtotal|intcomma }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Discount</span>
+                        <span class="text-green-400 font-semibold">-₦{{ discount|intcomma }}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span>Shipping Fee</span>
+                        <span class="text-white font-semibold">₦{{ shipping_fee|intcomma }}</span>
+                    </div>
+                    
+                    <div class="h-px bg-neutral-800 my-4"></div>
+                    
+                    <div class="flex justify-between text-base font-bold text-white">
+                        <span>Total Payout</span>
+                        <span class="text-brand-gold text-lg">₦{{ total|intcomma }}</span>
+                    </div>
+                </div>
+
+                <!-- Submit checkout button -->
+                <button type="submit" name="place_order"
+                    class="w-full text-center px-8 py-4 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-bold rounded-xl transition-all">
+                    PLACE ORDER
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</section>
+{% endblock %}

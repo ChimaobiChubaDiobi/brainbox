@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}{{ product.title }} - Brainbox Gadgets{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-brand-dark min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        
+        <!-- Breadcrumbs -->
+        <nav class="flex text-xs text-gray-500 gap-2 mb-4 uppercase tracking-widest">
+            <a href="/" class="hover:text-brand-gold">Home</a>
+            <span>/</span>
+            <a href="/shop/" class="hover:text-brand-gold">Shop</a>
+            <span>/</span>
+            <span class="text-white">{{ product.title }}</span>
+        </nav>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            
+            <!-- Images Column -->
+            <div class="space-y-6">
+                <!-- Large Primary Image View -->
+                <div class="aspect-video w-full rounded-3xl bg-neutral-950 border border-neutral-850 flex items-center justify-center overflow-hidden relative">
+                    {% if primary_image %}
+                        <img src="{{ primary_image.image.url }}" alt="{{ product.title }}" class="w-full h-full object-cover">
+                    {% else %}
+                        <i class="fa-solid fa-laptop text-6xl text-neutral-800"></i>
+                    {% endif %}
+                </div>
+
+                <!-- Thumbnails -->
+                {% if other_images %}
+                <div class="flex gap-4 overflow-x-auto py-2">
+                    {% for img in other_images %}
+                    <div class="w-24 h-24 rounded-2xl bg-neutral-950 border border-neutral-900 overflow-hidden flex-shrink-0 cursor-pointer hover:border-brand-gold transition-colors">
+                        <img src="{{ img.image.url }}" alt="{{ product.title }}" class="w-full h-full object-cover">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Product Specs Column -->
+            <div class="space-y-8 p-8 rounded-3xl bg-brand-card border border-neutral-850">
+                <div class="space-y-3">
+                    <span class="text-xs text-brand-gold font-bold tracking-widest uppercase">{{ product.brand.name }}</span>
+                    <div class="flex justify-between items-start gap-4">
+                        <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-white">{{ product.title }}</h1>
+                        
+                        <!-- Wishlist Toggle -->
+                        {% if user.is_authenticated %}
+                        {% include "store/partials/wishlist_button.html" %}
+                        {% endif %}
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 text-[10px] font-bold bg-neutral-900 text-gray-400 rounded-md border border-neutral-800">
+                            {{ product.category.name }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Description</h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">{{ product.description }}</p>
+                </div>
+
+                <!-- Available Variants -->
+                <div class="space-y-4">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Available Configurations</h3>
+                    
+                    <div class="space-y-3">
+                        {% for variant in variants %}
+                        <div class="p-5 rounded-2xl bg-neutral-950 border border-neutral-850 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-brand-gold/30 transition-colors">
+                            <div class="space-y-2">
+                                <span class="text-xs font-mono text-brand-gold font-bold">{{ variant.sku }}</span>
+                                <div class="flex flex-wrap gap-1.5">
+                                    {% if variant.attributes.condition %}
+                                    <span class="px-2 py-0.5 text-[9px] bg-neutral-900 border border-neutral-800 text-gray-400 rounded-md font-semibold">{{ variant.attributes.condition }}</span>
+                                    {% endif %}
+                                    {% if variant.attributes.ram %}
+                                    <span class="px-2 py-0.5 text-[9px] bg-neutral-900 border border-neutral-800 text-gray-400 rounded-md font-semibold">{{ variant.attributes.ram }} RAM</span>
+                                    {% endif %}
+                                    {% if variant.attributes.storage %}
+                                    <span class="px-2 py-0.5 text-[9px] bg-neutral-900 border border-neutral-800 text-gray-400 rounded-md font-semibold">{{ variant.attributes.storage }}</span>
+                                    {% endif %}
+                                </div>
+                                <span class="text-[10px] block {% if variant.stock > 0 %}text-green-500{% else %}text-red-500{% endif %}">
+                                    {% if variant.stock > 0 %}In stock ({{ variant.stock }} units available){% else %}Out of stock{% endif %}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+                                <div class="text-right">
+                                    <span class="text-[10px] text-gray-500 block uppercase">Price</span>
+                                    <span class="text-xl font-bold text-white">₦{{ variant.total_price|intcomma }}</span>
+                                </div>
+                                
+                                {% if variant.stock > 0 %}
+                                <form hx-post="{% url 'orders:cart_add' %}" hx-target="#cart-drawer-content" hx-swap="innerHTML" hx-indicator="#cart-spinner" @submit="cartDrawerOpen = true">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="variant_id" value="{{ variant.id }}">
+                                    <button type="submit" class="px-5 py-3 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark text-xs font-bold rounded-xl transition-all focus:outline-none">
+                                        ADD TO CART
+                                    </button>
+                                </form>
+                                {% else %}
+                                <button disabled class="px-5 py-3 bg-neutral-900 text-gray-600 text-xs font-bold rounded-xl border border-neutral-850 cursor-not-allowed">
+                                    SOLDOUT
+                                </button>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% empty %}
+                        <p class="text-sm text-gray-500">No configurations available for this product.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews & Feedback Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 pt-12 border-t border-neutral-850">
+            <!-- Review submission form -->
+            <div class="lg:col-span-1 p-8 rounded-3xl bg-brand-card border border-neutral-850 space-y-6">
+                <h3 class="font-display font-bold text-white text-base tracking-wider uppercase border-b border-neutral-800 pb-3">
+                    SUBMIT A REVIEW
+                </h3>
+                {% if user.is_authenticated %}
+                <form action="{% url 'store:product_detail' product.slug %}" method="POST" class="space-y-4">
+                    {% csrf_token %}
+                    <div class="space-y-2">
+                        <label for="rating" class="block text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
+                            Rating
+                        </label>
+                        <select name="rating" id="rating" required
+                                class="w-full text-xs text-white bg-neutral-950 border border-neutral-800 rounded-xl p-3.5 outline-none focus:border-brand-gold">
+                            <option value="5">5 Stars (Excellent)</option>
+                            <option value="4">4 Stars (Good)</option>
+                            <option value="3">3 Stars (Average)</option>
+                            <option value="2">2 Stars (Poor)</option>
+                            <option value="1">1 Star (Very Bad)</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="comment" class="block text-[10px] font-semibold text-gray-400 uppercase tracking-widest">
+                            Review Comment
+                        </label>
+                        <textarea name="comment" id="comment" rows="4" required placeholder="Write your review here..."
+                                  class="w-full text-xs text-white bg-neutral-950 border border-neutral-800 rounded-xl p-3.5 outline-none focus:border-brand-gold resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full py-4 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-extrabold text-xs tracking-wider uppercase rounded-xl transition-all">
+                        SUBMIT REVIEW
+                    </button>
+                </form>
+                {% else %}
+                <div class="text-center py-6">
+                    <p class="text-xs text-gray-400 mb-4">You must be signed in to submit product reviews.</p>
+                    <a href="{% url 'account_login' %}" class="inline-block px-6 py-3 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-extrabold text-xs tracking-wider uppercase rounded-xl transition-all">
+                        LOGIN TO REVIEW
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Customer Reviews Listing -->
+            <div class="lg:col-span-2 p-8 rounded-3xl bg-brand-card border border-neutral-850 space-y-6">
+                <h3 class="font-display font-bold text-white text-base tracking-wider uppercase border-b border-neutral-800 pb-3">
+                    CUSTOMER REVIEWS ({% if reviews %}{{ reviews.count }}{% else %}0{% endif %})
+                </h3>
+
+                <div class="space-y-4">
+                    {% for rev in reviews %}
+                    <div class="p-5 rounded-2xl bg-neutral-950 border border-neutral-900 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-semibold text-white">{{ rev.user.email }}</span>
+                            <span class="text-brand-gold text-xs">
+                                {% for i in "12345" %}
+                                    <i class="{% if forloop.counter <= rev.rating %}fa-solid{% else %}fa-regular{% endif %} fa-star"></i>
+                                {% endfor %}
+                            </span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">{{ rev.comment }}</p>
+                    </div>
+                    {% empty %}
+                    <p class="text-xs text-gray-500 py-6 text-center">No reviews for this product yet. Be the first to leave a review!</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}

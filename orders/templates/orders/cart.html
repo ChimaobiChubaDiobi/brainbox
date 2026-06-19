@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Shopping Cart - Brainbox Gadgets{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-brand-dark min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <h1 class="text-3xl font-display font-extrabold text-white tracking-wider mb-8 border-b border-brand-gold/15 pb-6">
+            YOUR CART
+        </h1>
+
+        <!-- Main Cart Wrapper for HTMX swapping -->
+        <div id="cart-container">
+            {% include "orders/partials/cart_summary_partial.html" %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

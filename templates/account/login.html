@@ -1,0 +1,252 @@
+{% load account socialaccount static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Brainbox Gadgets</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            gold: '#cf9e46',
+                            'gold-hover': '#e9b64c',
+                            dark: '#000000',
+                            card: '#111111',
+                            accent: '#1C1C1E',
+                            goldlight: '#fdf5a7'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+        <style>
+        /* Metallic Gold Design System */
+        .bg-brand-gold {
+            background: linear-gradient(to bottom, #cf9e46 0%, #fdf5a7 25%, #b87e22 50%, #e9b64c 75%, #9a6614 100%) !important;
+            color: #000000 !important;
+        }
+        .text-brand-gold {
+            background: linear-gradient(to bottom, #cf9e46 0%, #fdf5a7 25%, #b87e22 50%, #e9b64c 75%, #9a6614 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+        }
+        .hover\:bg-brand-gold-hover:hover {
+            background: linear-gradient(to bottom, #e9b64c 0%, #fdf5a7 25%, #cf9e46 50%, #9a6614 75%, #b87e22 100%) !important;
+            color: #000000 !important;
+        }
+        .hover\:text-brand-gold-hover:hover {
+            background: linear-gradient(to bottom, #e9b64c 0%, #fdf5a7 25%, #cf9e46 50%, #9a6614 75%, #b87e22 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            color: transparent !important;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #D0AC62;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #BA9A58;
+        }
+    </style>
+</head>
+
+<body
+    class="relative bg-[#09090b] h-[100dvh] text-gray-100 flex items-center justify-center p-3 md:p-6 font-sans overflow-hidden">
+
+    <!-- Wave Background Container -->
+    <div id="wave-background" class="fixed inset-0 z-0 pointer-events-auto"></div>
+
+    <!-- Outer wrapper box -->
+    <div
+        class="relative z-10 w-full max-w-5xl m-auto md:bg-[#0d0d10]/60 md:backdrop-blur-2xl md:border md:border-white/[0.07] md:rounded-[28px] md:p-3 md:shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col">
+
+        <!-- Inner flex: two separate cards -->
+        <div class="flex flex-col md:flex-row gap-3 min-h-0 md:min-h-[580px] flex-1">
+
+            <!-- Left Pane: Image (no overlay) -->
+            <a href="{% url 'core:index' %}"
+                class="hidden md:flex md:w-1/2 relative bg-neutral-950 overflow-hidden rounded-[22px] min-h-[500px] md:min-h-[580px] hover:opacity-90 transition-opacity cursor-pointer">
+                <div class="absolute inset-0 bg-cover bg-center"
+                    style="background-image: url('/static/images/Brainbox.png');"></div>
+            </a>
+
+            <!-- Right Pane: Form -->
+            <div
+                class="w-full md:w-1/2 p-5 md:p-10 flex flex-col justify-between bg-[#0e0e11] border border-white/[0.05] rounded-[22px]">
+                <!-- Top spacer/link on mobile -->
+                <div class="md:hidden flex justify-center items-center mb-4 md:mb-8">
+                    <a href="{% url 'core:index' %}">
+                        <img src="{% static 'images/Brainbox-logo-small.png' %}" alt="Brainbox Gadgets"
+                            class="h-10 md:h-12 w-auto object-contain">
+                    </a>
+                </div>
+
+                <div class="my-auto space-y-4 md:space-y-6">
+                    <div class="space-y-1 md:space-y-1.5 text-center">
+                        <h2 class="text-2xl md:text-3xl font-display font-bold text-brand-gold tracking-tight">
+                            Welcome back!
+                        </h2>
+                        <p class="text-sm text-neutral-400 font-medium">
+                            Sign in to continue shopping on Brainbox Gadgets
+                        </p>
+                    </div>
+
+                    <form class="login space-y-4" method="POST" action="{% url 'account_login' %}">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                        <div
+                            class="p-3.5 bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl text-xs font-semibold">
+                            {% for error in form.non_field_errors %}
+                            {{ error }}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+
+                        <!-- Email field -->
+                        <div class="space-y-1">
+                            <div class="relative">
+                                <input type="email" name="login" placeholder="Email Address" required
+                                    class="w-full bg-[#16161a] border border-neutral-800 text-white rounded-xl py-2.5 md:py-3 px-4 text-sm placeholder-neutral-500 outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/50 transition-all duration-200"
+                                    id="id_login" value="{{ form.login.value|default:'' }}">
+                            </div>
+                            {% if form.login.errors %}
+                            <p class="text-xs text-red-400 mt-1 font-semibold">{{ form.login.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <!-- Password field -->
+                        <div class="space-y-1">
+                            <div class="relative">
+                                <input type="password" name="password" placeholder="Password" required
+                                    class="w-full bg-[#16161a] border border-neutral-800 text-white rounded-xl py-2.5 md:py-3 px-4 text-sm placeholder-neutral-500 outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold/50 transition-all duration-200"
+                                    id="id_password">
+                            </div>
+                            {% if form.password.errors %}
+                            <p class="text-xs text-red-400 mt-1 font-semibold">{{ form.password.errors.0 }}</p>
+                            {% endif %}
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] md:text-xs pt-1">
+                            <label
+                                class="flex items-center gap-2 cursor-pointer text-neutral-400 hover:text-neutral-300">
+                                <input type="checkbox" name="remember" id="id_remember"
+                                    class="w-3.5 h-3.5 md:w-4 md:h-4 rounded border-neutral-800 bg-[#16161a] text-brand-gold focus:ring-brand-gold/50 accent-brand-gold cursor-pointer">
+                                Remember me
+                            </label>
+                            <a href="{% url 'account_reset_password' %}"
+                                class="text-brand-gold hover:underline font-medium">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        {% if redirect_field_value %}
+                        <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+                        {% endif %}
+
+                        <button type="submit"
+                            class="w-full py-2.5 md:py-3 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark font-bold rounded-xl transition-colors duration-200 text-sm tracking-wide uppercase">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <!-- Or Divider -->
+                    <div class="flex items-center my-4 md:my-6">
+                        <div class="flex-grow h-px bg-neutral-800"></div>
+                        <span
+                            class="px-3 text-[10px] md:text-xs text-neutral-500 uppercase tracking-widest font-semibold">Or</span>
+                        <div class="flex-grow h-px bg-neutral-800"></div>
+                    </div>
+
+                    <!-- Social Logins -->
+                    <div class="grid grid-cols-1 gap-3.5">
+                        <a href="{% provider_login_url 'google' %}"
+                            class="flex items-center justify-center gap-2 py-2.5 md:py-3 bg-[#16161a] border border-neutral-800 hover:border-neutral-700 hover:bg-[#1c1c22] rounded-xl text-xs font-semibold text-white transition-all duration-200">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none">
+                                <path
+                                    d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+                                    fill="#4285F4" />
+                                <path
+                                    d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+                                    fill="#34A853" />
+                                <path
+                                    d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
+                                    fill="#FBBC05" />
+                                <path
+                                    d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
+                                    fill="#EA4335" />
+                            </svg>
+                            Google
+                        </a>
+                    </div>
+
+                    <div class="text-center pt-2 md:pt-4">
+                        <p class="text-xs text-neutral-400">
+                            Don't have an account?
+                            <a href="{% url 'account_signup' %}"
+                                class="text-brand-gold hover:underline font-semibold ml-1">
+                                Create one here →
+                            </a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom privacy disclaimer -->
+                <div class="text-center text-[10px] text-neutral-600 mt-6 md:mt-0">
+                    By signing in you agree to our <a href="#" class="text-brand-gold hover:underline">privacy
+                        policy</a> and <a href="#" class="text-brand-gold hover:underline">terms</a>.
+                </div>
+            </div>
+
+        </div><!-- /inner flex -->
+
+    </div><!-- /outer wrapper -->
+
+    <!-- Simplex Noise and Wave Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
+    <script src="{% static 'js/wave-background.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            new WaveBackground('#wave-background', {
+                strokeColor: 'rgba(208, 172, 98, 0.25)', // Brand gold color for the waves
+                backgroundColor: '#09090b',
+                pointerSize: 0.5
+            });
+        });
+    </script>
+</body>
+
+</html>
