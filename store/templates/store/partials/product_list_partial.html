@@ -1,95 +1,154 @@
+<p id="shop-result-count" hx-swap-oob="true" class="woocommerce-result-count mb-0 text-xs">
+Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} results
+</p>
+{% load static %}
 {% load humanize %}
-{% for variant in variants %}
-<div class="group relative flex flex-col justify-between rounded-3xl bg-brand-card border border-neutral-850 p-6 hover:border-brand-gold/30 transition-all duration-300">
-    
-    <!-- Image & Status -->
-    <div class="relative aspect-video w-full rounded-2xl bg-neutral-950 flex items-center justify-center border border-neutral-900 overflow-hidden mb-6">
-        {% with primary_image=variant.product.images.all|first %}
-            {% if primary_image %}
-                <img src="{{ primary_image.image.url }}" alt="{{ variant.product.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-            {% else %}
-                <i class="fa-solid fa-laptop text-4xl text-neutral-800 group-hover:text-brand-gold transition-colors duration-300"></i>
-            {% endif %}
-        {% endwith %}
-        
-        <!-- Stock Status Badge -->
-        <span class="absolute top-3 right-3 px-2 py-1 text-[9px] font-bold rounded-full border {% if variant.stock > 0 %}bg-green-500/10 border-green-500/20 text-green-400{% else %}bg-red-500/10 border-red-500/20 text-red-400{% endif %}">
-            {% if variant.stock > 0 %}IN STOCK ({{ variant.stock }}){% else %}OUT OF STOCK{% endif %}
-        </span>
+<div id="shop-catalog-container">
+<div class="products-category rbb-product-content rbb_woo_products products flex flex-wrap -mx-6 px-[9px] overflow-hidden" style="">
+     {% for variant in page_obj %}
+     <div class="item md:px-[15px] px-1.5 !flex justify-center h-auto" :class="{'w-full md:w-[33.3333%]': viewMode === 'grid-3', 'w-6/12 md:w-6/12': viewMode === 'grid-2', 'w-full md:w-full': viewMode === 'list'}">
+      <div class="item-product" style="">
+       <div class="relative rounded-[10px] z-10 content-product-category">
+        <div class="thumbnail-container relative rounded-[10px] fade_in_image hover-images">
+         <a class="relative block overflow-hidden rounded-[10px]" href="{% url 'store:product_detail' variant.product.slug %}">
+          <img alt="{{ variant.product.title }}" class="max-w-full w-full" decoding="async" height="600" loading="lazy" sizes="(max-width: 600px) 100vw, 600px" src="{% if variant.product.images.first %}{{ variant.product.images.first.image.url }}{% else %}{% static 'images/placeholder.jpg' %}{% endif %}" srcset="" width="600"/>
+         </a>
+         <div class="product_button absolute flex items-center justify-center w-full">
+          <div class="quickview-icon">
+           <span class="product_quick-view md:flex hidden mb-[5px]">
+            <a class="quick-view quick-view-button quick-view-{{ variant.id }}" data-product-id="{{ variant.id }}" data-tooltips="Quick View" href="{% url 'store:product_detail' variant.product.slug %}">
+             Quick View
+             <i class="text-center rounded-full block rbb-icon-quickview-popup-1">
+             </i>
+            </a>
+           </span>
+          </div>
+          <div class="wishlist-icon">
+           <div class="woosw-wishlist mb-[5px]" data-tooltips="Wishlist">
+            <button aria-label="Add to wishlist" class="woosw-btn woosw-btn-{{ variant.id }} product-single-wishlist woosw-btn-has-icon woosw-btn-icon-only" data-id="{{ variant.id }}" data-product_image="#" data-product_name="{{ variant.product.title }}">
+             <span class="woosw-btn-icon woosw-icon-8">
+             </span>
+            </button>
+           </div>
+          </div>
+          <div class="compare-icon">
+           <div class="wooscp-compare mb-[5px]" data-tooltips="Compare">
+            <button class="woosc-btn woosc-btn-{{ variant.id }} woosc-btn-has-icon woosc-btn-icon-text" data-id="{{ variant.id }}" data-product_id="{{ variant.id }}" data-product_image="#" data-product_name="{{ variant.product.title }}" data-text="Compare" data-text_added="Compare">
+             <span class="woosc-btn-icon woosc-icon-19">
+             </span>
+             <span class="woosc-btn-text">
+              Compare
+             </span>
+            </button>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="product_info w-full px-5 pb-9 mt-6">
+         <div class="title-category uppercase font-bold pb-[6px]">
+          <a class="text-xs duration-300 text-[#cdcdcd] hover:text-[color:var(--rbb-general-primary-color)]" href="#">{{ variant.product.category.name }}</a>
+         </div>
+         <a class="product_name line-clamp-2 xl:text-[0.875rem] text-[0.8125rem] font-semibold mb-2" href="{% url 'store:product_detail' variant.product.slug %}">
+          {{ variant.product.title }}
+         </a>
+         <div class="product_ratting text-amber-400 flex items-center mb-3">
+          <div aria-label="Rated 0 out of 5" class="star-rating" role="img">
+           <span style="width:0%">
+            Rated
+            <strong class="rating">
+             0
+            </strong>
+            out of 5
+           </span>
+          </div>
+          <span class="ratting-count text-[#5e5e5e] font-medium ml-1 text-[10px]">
+           (0)
+          </span>
+         </div>
+         <div class="product_price text-base font-bold product_price">
+          ₦ {{ variant.price|floatformat:0|intcomma }}
+         </div>
+         <div class="short_description hidden pt-[22px] mb-6 leading-6">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sit amet suscipit neque. Praesent quis sapien semper, pulvinar est a, vulputate diam. Nam volutpat, ante ac pellentesque suscipit,...
+         </div>
+         <div class="list-add-to-cart hidden">
+          <button class="button product_type_simple add_to_cart_button ajax_add_to_cart border-none cursor-pointer" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' hx-indicator="#cart-spinner" hx-post="{% url 'orders:cart_add' %}" hx-target="#cart-drawer-content" hx-vals='{"variant_id": {{ variant.id }}, "quantity": 1}'>
+           Add to cart
+          </button>
+         </div>
+        </div>
+        <div class="product__bottom w-full relative pb-2 pt-5" style="height: 0px; opacity: 0; visibility: hidden;">
+         <div class="product_custom_field px-5 pb-5">
+          <div class="product_stock mb-3 text-xs">
+           <span class="stock {% if variant.stock > 0 %}in-stock{% else %}out-of-stock{% endif %}">{% if variant.stock > 0 %}{{ variant.stock }} Products in stock{% else %}Out of stock{% endif %}</span>
+          </div>
+          <div class="product_info_custom_field">
+           <div class="data-item flex items-center ml-1">
+            <span class="icon-checklist w-[12px] h-[12px] inline-flex">
+            </span>
+            <span class="block ml-4 text-xs font-normal leading-6 text-[color:var(--rbb-general-body-text-color)]">
+             3 Years Warranty
+            </span>
+           </div>
+           <div class="data-item flex items-center ml-1">
+            <span class="icon-checklist w-[12px] h-[12px] inline-flex">
+            </span>
+            <span class="block ml-4 text-xs font-normal leading-6 text-[color:var(--rbb-general-body-text-color)]">
+             Genuine Guaranteed
+            </span>
+           </div>
+           <div class="data-item flex items-center ml-1">
+            <span class="icon-checklist w-[12px] h-[12px] inline-flex">
+            </span>
+            <span class="block ml-4 text-xs font-normal leading-6 text-[color:var(--rbb-general-body-text-color)]">
+             Free Shipping From USA
+            </span>
+           </div>
+          </div>
+         </div>
+         <a aria-label="Add to cart: &ldquo;{{ variant.product.title }}&rdquo;" class="button product_type_simple add_to_cart_button ajax_add_to_cart" data-product_id="{{ variant.id }}" data-product_sku="electronic-1" data-quantity="1" data-success_message="&ldquo;{{ variant.product.title }}&rdquo; has been added to your cart" href="#" rel="nofollow" role="button">
+          <div class="add-to-cart-icon relative text-center" data-tooltips="Add to Cart">
+           Add to Cart
+           <i class="rbb-icon rbb-icon-shopping-cart-3">
+           </i>
+          </div>
+         </a>
+        </div>
+       </div>
+       <div class="product__bottom-fade" style="height: 342px;">
+       </div>
+      </div>
+     </div>
+     {% empty %}
+     <div class="w-full text-center py-10">No products found.</div>
+     {% endfor %}
     </div>
-
-    <!-- Info -->
-    <div class="space-y-4 flex-grow flex flex-col justify-between">
-        <div class="space-y-2">
-            <!-- Brand -->
-            <span class="text-[10px] text-brand-gold font-bold tracking-widest uppercase">{{ variant.product.brand.name }}</span>
-            <h3 class="text-lg font-bold text-white leading-snug group-hover:text-brand-gold transition-colors duration-200">
-                <a href="{% url 'store:product_detail' variant.product.slug %}">
-                    {{ variant.product.title }}
-                </a>
-            </h3>
-            <p class="text-[11px] text-neutral-500 font-mono tracking-wider">{{ variant.sku }}</p>
-        </div>
-
-        <!-- Spec Badges -->
-        <div class="flex flex-wrap gap-1.5 pt-2">
-            {% if variant.attributes.condition %}
-            <span class="px-2 py-0.5 text-[10px] bg-neutral-900 border border-neutral-800 text-gray-400 rounded-md font-medium">{{ variant.attributes.condition }}</span>
-            {% endif %}
-            {% if variant.attributes.ram %}
-            <span class="px-2 py-0.5 text-[10px] bg-neutral-900 border border-neutral-800 text-gray-400 rounded-md font-medium">{{ variant.attributes.ram }} RAM</span>
-            {% endif %}
-            {% if variant.attributes.storage %}
-            <span class="px-2 py-0.5 text-[10px] bg-neutral-900 border border-neutral-800 text-gray-400 rounded-md font-medium">{{ variant.attributes.storage }}</span>
-            {% endif %}
-        </div>
-
-        <!-- Footer: Price and Link -->
-        <div class="flex items-center justify-between pt-6 border-t border-neutral-900 mt-4">
-            <div>
-                <span class="text-[10px] text-gray-500 block uppercase">Price</span>
-                <span class="text-lg font-extrabold text-white">₦{{ variant.total_price|intcomma }}</span>
-            </div>
-            
-            <div class="flex gap-2">
-                <!-- Add to Cart (HTMX) -->
-                {% if variant.stock > 0 %}
-                <button hx-post="{% url 'orders:cart_add' %}"
-                        hx-vals='{"variant_id": "{{ variant.id }}", "quantity": 1}'
-                        hx-target="#cart-drawer-content" 
-                        hx-swap="innerHTML"
-                        hx-indicator="#cart-spinner"
-                        @click="cartDrawerOpen = true"
-                        class="p-3 bg-neutral-900 hover:bg-brand-gold text-white hover:text-brand-dark rounded-xl border border-neutral-850 hover:border-brand-gold transition-all duration-300 shadow-sm focus:outline-none"
-                        title="Add to Cart">
-                    <i class="fa-solid fa-cart-plus text-sm"></i>
-                </button>
-                {% else %}
-                <button disabled
-                        class="p-3 bg-neutral-900 text-neutral-600 rounded-xl border border-neutral-850 cursor-not-allowed shadow-sm"
-                        title="Out of Stock">
-                    <i class="fa-solid fa-cart-plus text-sm"></i>
-                </button>
-                {% endif %}
-                
-                <a href="{% url 'store:product_detail' variant.product.slug %}" 
-                   class="p-3 bg-brand-gold hover:bg-brand-gold-hover text-brand-dark rounded-xl border border-brand-gold hover:border-brand-gold-hover transition-all duration-300 shadow-sm"
-                   title="View Details">
-                    <i class="fa-solid fa-arrow-right text-sm"></i>
-                </a>
-            </div>
-        </div>
-    </div>
+    {% if page_obj.has_next %}
+    <nav id="shop-pagination" hx-swap-oob="true" class="woocommerce-pagination rbb-woo-pagination text-center" data-type="load_more">
+     <div class="pagination_count mb-[15px] pt-6 text-xs">
+      Showing
+      <strong>
+       12
+      </strong>
+      of
+      <strong>
+       {{ page_obj.paginator.count }}
+      </strong>
+      products
+     </div>
+     <div class="pagination_bar bg-[#111111] relative h-[7px] rounded-[7px] mx-auto mb-[30px] max-w-[250px]">
+      <span class="progress bg-[color:var(--rbb-general-primary-color)] absolute left-0 h-[7px] top-0 rounded-[7px]" style="width: 25%;">
+      </span>
+     </div>
+     <button hx-get="?page={{ page_obj.next_page_number }}" 
+            hx-include="#shop-filter-form"
+            hx-select=".item" 
+            hx-target=".products-category" 
+            hx-swap="beforeend"
+            class="text-center h-12 px-5 rounded-[4px] min-w-[250px] rbb-load-more duration-300 text-[color:var(--rbb-general-heading-color)] hover:text-white bg-[#111111] hover:bg-[color:var(--rbb-general-primary-color)] text-[10px]" data-url="#">
+      Load more items
+     </button>
+    </nav>
+    {% endif %}
 
 </div>
-{% empty %}
-<div class="col-span-full py-16 text-center space-y-4">
-    <div class="w-16 h-16 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center mx-auto text-gray-600">
-        <i class="fa-solid fa-box-open text-2xl"></i>
-    </div>
-    <div class="space-y-1">
-        <h3 class="text-lg font-bold text-white">No Variants Found</h3>
-        <p class="text-sm text-gray-500 max-w-xs mx-auto">We couldn't find any products matching your selected criteria. Try adjusting your filters.</p>
-    </div>
-</div>
-{% endfor %}
