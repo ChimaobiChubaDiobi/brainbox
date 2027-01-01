@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.db.models import Q
+from django.db.models import Q, F
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import Product, ProductVariant, Brand, Category, Wishlist, Review
@@ -25,6 +26,15 @@ def shop_catalog(request):
             if 'condition' in v.attributes:
                 conditions.add(v.attributes['condition'])
                 
+    page = request.GET.get('page', 1)
+    paginator = Paginator(variants, 12)
+    try:
+        page_obj = paginator.page(page)
+    except PageNotAnInteger:
+        page_obj = paginator.page(1)
+    except EmptyPage:
+        page_obj = paginator.page(paginator.num_pages)
+                
     context = {
         'brands': brands,
         'categories': categories,
@@ -32,6 +42,7 @@ def shop_catalog(request):
         'storages': sorted(list(storages)),
         'conditions': sorted(list(conditions)),
         'variants': variants,
+        'page_obj': page_obj,
     }
     return render(request, 'store/shop.html', context)
 
@@ -42,6 +53,9 @@ def product_filter(request):
     storage = request.GET.get('storage')
     condition = request.GET.get('condition')
     search_query = request.GET.get('search')
+    min_price = request.GET.get('min_price')
+    max_price = request.GET.get('max_price')
+    sort_by = request.GET.get('sort_by')
     
     variants = ProductVariant.objects.filter(product__is_active=True)
     
@@ -67,8 +81,36 @@ def product_filter(request):
             Q(product__description__icontains=search_query)
         )
         
+    variants = variants.annotate(calc_total_price=F('product__price') + F('additional_price'))
+
+    if min_price and max_price:
+        try:
+            variants = variants.filter(calc_total_price__gte=float(min_price), calc_total_price__lte=float(max_price))
+        except ValueError:
+            pass
+            
+    if sort_by == 'price_low':
+        variants = variants.order_by('calc_total_price')
+    elif sort_by == 'price_high':
+        variants = variants.order_by('-calc_total_price')
+    elif sort_by == 'latest':
+        variants = variants.order_by('-product__created_at')
+        
+    variants = variants.distinct()
+    
+    # Pagination (12 items per page)
+    page = request.GET.get('page', 1)
+    paginator = Paginator(variants, 12)
+    try:
+        page_obj = paginator.page(page)
+    except PageNotAnInteger:
+        page_obj = paginator.page(1)
+    except EmptyPage:
+        page_obj = paginator.page(paginator.num_pages)
+        
     context = {
-        'variants': variants.distinct(),
+        'page_obj': page_obj,
+        'variants': variants, # Keep for backwards compatibility if needed elsewhere
     }
     
     # If HTMX request, return partial template

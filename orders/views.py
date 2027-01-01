@@ -380,9 +380,9 @@ def orders(request):
     user_orders = Order.objects.filter(
         user=request.user
     ).select_related(
-        'delivery_address', 
-        'pickup_station'
-    ).prefetch_related('items', 'payments').order_by('-created_at')
+        'delivery_address',
+        'payment'
+    ).prefetch_related('items').order_by('-created_at')
     
     # Apply filter
     if status_filter != 'all':
