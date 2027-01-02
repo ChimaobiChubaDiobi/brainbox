@@ -1,0 +1,65 @@
+{% load static %}
+<header class="bb masthead">
+    {% include "core/home_icons.html" %}
+    <div class="bb-wrap">
+        <div class="top-row">
+            <button class="menu-toggle" aria-expanded="false" aria-controls="main-links" aria-label="Menu"><svg><use href="#menu"/></svg></button>
+            <a class="wordmark" href="{% url 'core:index' %}"><img src="{% static 'images/Brainbox-logo-gold.png' %}" alt="Brainbox Gadgets"></a>
+            <div class="search-area">
+                <form role="search" action="{% url 'store:filter' %}">
+                    <div class="category-picker">
+                        <select name="category" aria-label="Search category">
+                            <option value="">All Categories</option>
+                            {% for item in departments.values %}
+                            {% if item.available %}<option value="{{ item.slug }}">{{ item.name }}</option>{% endif %}
+                            {% endfor %}
+                        </select>
+                        <svg class="down"><use href="#chevron"/></svg>
+                    </div>
+                    <input type="search" name="search" placeholder="Search for products..." aria-label="Search for products" maxlength="150">
+                    <button aria-label="Search"><svg><use href="#search"/></svg></button>
+                </form>
+                {% if recent_products %}
+                <div class="trending">
+                    <svg><use href="#bolt"/></svg> Featured
+                    {% for product in recent_products|slice:":3" %}
+                    <a href="{% url 'store:product_detail' product.slug %}">{{ product.title|truncatewords:2|cut:"…" }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            <div class="actions">
+                {% if user.is_authenticated %}
+                <details>
+                    <summary aria-label="Account"><svg><use href="#user"/></svg><span>Account</span></summary>
+                    <div class="account-menu">
+                        <a href="{% url 'accounts:overview' %}">My profile</a>
+                        <form action="{% url 'account_logout' %}" method="post">{% csrf_token %}<button>Sign out</button></form>
+                    </div>
+                </details>
+                {% else %}
+                <a href="{% url 'account_login' %}" aria-label="Sign in"><svg><use href="#user"/></svg><span>Sign in</span></a>
+                {% endif %}
+                <a href="{% url 'store:wishlist' %}" aria-label="Wishlist">
+                    <svg><use href="#heart"/></svg><b id="wishlist-badge">{{ wishlist_count|default:0 }}</b>
+                </a>
+                <a href="{% url 'orders:cart_detail' %}" aria-label="Shopping cart"
+                   hx-get="{% url 'orders:cart_drawer' %}" hx-target="#cart-drawer-content" @click="cartDrawerOpen = true">
+                    <svg><use href="#cart"/></svg><b id="cart-badge-desktop">{{ cart_count|default:0 }}</b>
+                </a>
+            </div>
+        </div>
+    </div>
+    <nav aria-label="Main navigation" id="main-links">
+        <div class="bb-wrap nav-links">
+            <a href="{% url 'core:index' %}" aria-current="page">Home</a>
+            <a href="{% url 'store:catalog' %}">Shop</a>
+            <a href="#arrivals">New Arrivals</a>
+            <a href="{% url 'core:data_recovery' %}">Data Recovery</a>
+            <a href="{% url 'core:about' %}">About Us</a>
+            <a href="{% url 'core:contact' %}">Contact</a>
+            <a href="{% url 'orders:orders' %}"><svg><use href="#truck"/></svg>Track Your Order</a>
+            <a href="https://wa.me/2348132920593"><svg><use href="#support"/></svg>Support</a>
+        </div>
+    </nav>
+</header>
