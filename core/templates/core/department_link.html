@@ -1,0 +1,1 @@
+{% load static %}{% if item.available %}href="{% url 'store:filter' %}?category={{ item.slug|urlencode }}"{% else %}href="{% url 'core:contact' %}" data-department="{{ item.name }}" data-photo="{% static item.image %}" aria-haspopup="dialog"{% endif %}
