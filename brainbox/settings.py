@@ -2,6 +2,8 @@ import os
 import warnings
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # Suppress dj_rest_auth deprecation warnings caused by the library internally
 # reading the old allauth settings (USERNAME_REQUIRED / EMAIL_REQUIRED) that
 # were replaced by SIGNUP_FIELDS. These warnings are inside dj_rest_auth's own
@@ -15,6 +17,7 @@ warnings.filterwarnings(
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 # Quick-start development settings - unsuitable for production
 SECRET_KEY = 'django-insecure-#us7wd-g7a4m=-^2od^g53kwaflp1*(7^hknqo+wt6@*!ylkk!'
@@ -180,8 +183,8 @@ TWILIO_AUTH_TOKEN = 'xxxxxx'
 TWILIO_PHONE_NUMBER = '+1234567890'
 
 # Email Configuration
-EMAIL_HOST_USER = 'jgcenterprises43@gmail.com'
-EMAIL_HOST_PASSWORD = 'xswbrydimnqzlbov'
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "").strip()
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "").strip()
 
 if DEBUG and not (EMAIL_HOST_USER and EMAIL_HOST_PASSWORD):
     EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
@@ -190,10 +193,4 @@ else:
     EMAIL_HOST = 'smtp.gmail.com'
     EMAIL_PORT = 465
     EMAIL_USE_SSL = True
-    # Ensure values are not 'your-email@gmail.com' placeholders
-    if EMAIL_HOST_USER == 'your-email@gmail.com':
-        EMAIL_HOST_USER = None
-    if EMAIL_HOST_PASSWORD == 'your-app-password':
-        EMAIL_HOST_PASSWORD = None
-
 DEFAULT_FROM_EMAIL = '"J.G.C Emporium" <noreply@jgcemporium.com>'

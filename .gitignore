@@ -93,4 +93,15 @@ ehthumbs.db
 Thumbs.db
 Ecommax 10 – Ecommax_files/
 scratch/
-static/images
+
+# Storefront artwork and navigation
+static/images/*
+!static/images/Brainbox-logo-gold.png
+!static/images/home/
+!static/images/ecommax/
+static/images/ecommax/*
+!static/images/ecommax/cat-[1-6].png
+!static/images/ecommax/cat7.png
+!static/images/ecommax/earpod.png
+!static/images/ecommax/bluetooth-speaker.png
+!static/images/ecommax/home10-banner-[12].jpg
