@@ -96,6 +96,7 @@
       :class="cartDrawerOpen ? 'overflow-hidden' : ''">
 
     <!-- Navigation -->
+    {% block header %}
     <header class="sticky top-0 z-50 bg-brand-dark/80 backdrop-blur-md border-b border-brand-gold/10" x-data="{ mobileOpen: false }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
@@ -198,6 +199,7 @@
             </div>
         </div>
     </header>
+    {% endblock %}
 
     <!-- Main Content -->
     <main class="flex-grow flex flex-col">
@@ -235,6 +237,7 @@
                     </ul>
                 </div>
 
+                {% block footer_extra %}
                 <!-- Technical Specs -->
                 <div>
                     <h3 class="text-sm font-semibold text-white uppercase tracking-wider mb-4">Stack Specs</h3>
@@ -242,15 +245,18 @@
                         Powered by PETAL stack: Django, Tailwind CSS, Alpine.js, and HTMX. Zero tracking scripts, maximum performance.
                     </p>
                 </div>
+                {% endblock %}
             </div>
             <div class="mt-8 border-t border-neutral-800 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
                 <p class="text-xs text-gray-500">
-                    &copy; 2026 Brainbox Gadgets. All rights reserved.
+                    &copy; {% now "Y" %} Brainbox Gadgets. All rights reserved.
                 </p>
                 <div class="flex space-x-6">
-                    <a href="https://wa.me/2348132920593" class="text-gray-500 hover:text-brand-gold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                    <a href="https://wa.me/2348132920593" aria-label="WhatsApp" class="text-gray-500 hover:text-brand-gold"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                    {% block social_links %}
                     <a href="#" class="text-gray-500 hover:text-brand-gold"><i class="fa-brands fa-instagram text-lg"></i></a>
                     <a href="#" class="text-gray-500 hover:text-brand-gold"><i class="fa-brands fa-twitter text-lg"></i></a>
+                    {% endblock %}
                 </div>
             </div>
         </div>
